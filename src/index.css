@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+/* DO NOT CHANGE */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Theme tokens: compact typography + navy/neon palette */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-navy-950: oklch(0.12 0.03 265);
+  --color-navy-900: oklch(0.16 0.035 265);
+  --color-navy-800: oklch(0.21 0.045 265);
+  --color-navy-700: oklch(0.27 0.05 265);
+}
+
+/* CHANGE VALUES FOR THEME — deep navy, neon cyan/purple/gold analytics */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.145 0.03 264);
+  --foreground: oklch(0.93 0.015 250);
+  --card: oklch(0.21 0.045 265 / 55%);
+  --card-foreground: oklch(0.93 0.015 250);
+  --popover: oklch(0.19 0.04 265);
+  --popover-foreground: oklch(0.93 0.015 250);
+  --primary: oklch(0.85 0.125 200);
+  --primary-foreground: oklch(0.15 0.03 264);
+  --secondary: oklch(0.28 0.06 290);
+  --secondary-foreground: oklch(0.93 0.02 280);
+  --muted: oklch(0.24 0.04 265);
+  --muted-foreground: oklch(0.68 0.03 255);
+  --accent: oklch(0.27 0.06 285);
+  --accent-foreground: oklch(0.93 0.02 280);
+  --destructive: oklch(0.65 0.2 20);
+  --border: oklch(0.72 0.08 230 / 14%);
+  --input: oklch(0.72 0.08 230 / 18%);
+  --ring: oklch(0.85 0.125 200 / 55%);
+  --chart-1: oklch(0.8 0.13 200);
+  --chart-2: oklch(0.72 0.17 300);
+  --chart-3: oklch(0.82 0.13 85);
+  --chart-4: oklch(0.75 0.15 160);
+  --chart-5: oklch(0.68 0.19 350);
+  --sidebar: oklch(0.18 0.04 265);
+  --sidebar-foreground: oklch(0.93 0.015 250);
+  --sidebar-primary: oklch(0.85 0.125 200);
+  --sidebar-primary-foreground: oklch(0.15 0.03 264);
+  --sidebar-accent: oklch(0.27 0.06 285);
+  --sidebar-accent-foreground: oklch(0.93 0.02 280);
+  --sidebar-border: oklch(0.72 0.08 230 / 14%);
+  --sidebar-ring: oklch(0.85 0.125 200 / 55%);
+}
+
+.dark {
+  --radius: 0.75rem;
+  --background: oklch(0.145 0.03 264);
+  --foreground: oklch(0.93 0.015 250);
+  --card: oklch(0.21 0.045 265 / 55%);
+  --card-foreground: oklch(0.93 0.015 250);
+  --popover: oklch(0.19 0.04 265);
+  --popover-foreground: oklch(0.93 0.015 250);
+  --primary: oklch(0.85 0.125 200);
+  --primary-foreground: oklch(0.15 0.03 264);
+  --secondary: oklch(0.28 0.06 290);
+  --secondary-foreground: oklch(0.93 0.02 280);
+  --muted: oklch(0.24 0.04 265);
+  --muted-foreground: oklch(0.68 0.03 255);
+  --accent: oklch(0.27 0.06 285);
+  --accent-foreground: oklch(0.93 0.02 280);
+  --destructive: oklch(0.65 0.2 20);
+  --border: oklch(0.72 0.08 230 / 14%);
+  --input: oklch(0.72 0.08 230 / 18%);
+  --ring: oklch(0.85 0.125 200 / 55%);
+  --chart-1: oklch(0.8 0.13 200);
+  --chart-2: oklch(0.72 0.17 300);
+  --chart-3: oklch(0.82 0.13 85);
+  --chart-4: oklch(0.75 0.15 160);
+  --chart-5: oklch(0.68 0.19 350);
+  --sidebar: oklch(0.18 0.04 265);
+  --sidebar-foreground: oklch(0.93 0.015 250);
+  --sidebar-primary: oklch(0.85 0.125 200);
+  --sidebar-primary-foreground: oklch(0.15 0.03 264);
+  --sidebar-accent: oklch(0.27 0.06 285);
+  --sidebar-accent-foreground: oklch(0.93 0.02 280);
+  --sidebar-border: oklch(0.72 0.08 230 / 14%);
+  --sidebar-ring: oklch(0.85 0.125 200 / 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(1100px 520px at 12% -8%, oklch(0.42 0.11 262 / 0.28), transparent 60%),
+      radial-gradient(900px 480px at 88% -6%, oklch(0.5 0.1 205 / 0.14), transparent 55%),
+      radial-gradient(1000px 700px at 50% 115%, oklch(0.4 0.12 300 / 0.16), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: oklch(0.85 0.125 200 / 0.3);
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.4 0.06 265 / 0.55);
+    border-radius: 9999px;
+  }
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+}
+
+/* Glassmorphic bento card with glowing 1px border */
+.glass-card {
+  background: linear-gradient(150deg, oklch(0.27 0.05 262 / 0.55), oklch(0.18 0.035 266 / 0.55));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid oklch(0.78 0.09 220 / 0.13);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.06),
+    0 24px 60px -24px oklch(0 0 0 / 0.65);
+}
+
+.glass-hover {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-3px);
+  border-color: oklch(0.85 0.125 200 / 0.32);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.08),
+    0 24px 60px -24px oklch(0 0 0 / 0.65),
+    0 0 42px -12px oklch(0.85 0.125 200 / 0.28);
+}
+
+/* Faint dashboard grid overlay */
+.bg-grid-overlay {
+  background-image:
+    linear-gradient(oklch(0.7 0.08 230 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.7 0.08 230 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 0%, black 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 0%, black 25%, transparent 80%);
+}
+
+/* Cyan → violet gradient text */
+.text-gradient {
+  background: linear-gradient(92deg, oklch(0.88 0.11 200), oklch(0.76 0.15 295));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pulsing status dot */
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-out infinite;
+}
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.75 0.17 160 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px oklch(0.75 0.17 160 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.75 0.17 160 / 0);
+  }
+}
+
+/* Soft drift for ambient light orbs */
+.animate-drift {
+  animation: drift 11s ease-in-out infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+/* Bento grid: 4-column dashboard layout on xl screens */
+.bento-xl {
+  display: grid;
+}
+@media (min-width: 1280px) {
+  .bento-xl {
+    gap: 1rem;
+    grid-template-columns: minmax(0, 17fr) minmax(0, 23fr) minmax(0, 23fr) minmax(0, 37fr);
+    grid-template-areas:
+      "toolkit about experience projects"
+      "toolkit credentials credentials projects";
+    grid-template-rows: auto auto;
+  }
+}
