@@ -323,7 +323,25 @@ export type CatalogItem = {
   accent: AccentKey;
   /** Optional repository link shown on the detail page and catalog card. */
   github?: string;
+  /** Decorative SVG chart illustrating the project's analysis pattern. */
+  chart?: ProjectChart;
 };
+
+export type ProjectChart =
+  | { kind: "trend"; values: { y: number; mark?: boolean }[]; xLabels: string[] }
+  | { kind: "monthly"; values: { y: number }[]; xLabels: string[] }
+  | {
+      kind: "scatter";
+      values: { x: number; y: number; series: 0 | 1 }[];
+      xLabels: string[];
+    }
+  | { kind: "bars"; values: { y: number }[]; xLabels: string[] }
+  | {
+      kind: "grouped";
+      values: { y: number; group: number }[];
+      xLabels: string[];
+    }
+  | { kind: "sentiment"; values: { y: number }[]; xLabels: string[] };
 
 export const catalogItems: CatalogItem[] = [
   {
@@ -348,6 +366,14 @@ export const catalogItems: CatalogItem[] = [
       { value: "2 clicks", label: "from overview to segment" },
     ],
     accent: "cyan",
+    chart: {
+      kind: "monthly",
+      xLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      values: [
+        { y: 38 }, { y: 32 }, { y: 45 }, { y: 41 }, { y: 52 }, { y: 58 },
+        { y: 49 }, { y: 62 }, { y: 71 }, { y: 66 }, { y: 78 }, { y: 84 },
+      ],
+    },
   },
   {
     id: "crypto-trader-sentiment",
@@ -371,6 +397,13 @@ export const catalogItems: CatalogItem[] = [
       { value: "4", label: "trader behavior metrics" },
     ],
     accent: "violet",
+    chart: {
+      kind: "sentiment",
+      xLabels: ["Extreme fear", "Fear", "Neutral", "Greed", "Extreme greed"],
+      values: [
+        { y: -4.2 }, { y: -1.8 }, { y: 0.6 }, { y: 2.4 }, { y: 5.1 },
+      ],
+    },
   },
   {
     id: "ai-text-summarization",
@@ -394,6 +427,15 @@ export const catalogItems: CatalogItem[] = [
       { value: "REST", label: "API delivery layer" },
     ],
     accent: "amber",
+    chart: {
+      kind: "grouped",
+      xLabels: ["R-1", "R-2", "RL"],
+      values: [
+        { y: 44.9, group: 0 }, { y: 21.8, group: 0 },
+        { y: 41.2, group: 1 }, { y: 20.1, group: 1 },
+        { y: 42.8, group: 2 }, { y: 21.0, group: 2 },
+      ],
+    },
   },
   {
     id: "freelance-data-analyst",
@@ -558,6 +600,28 @@ export const catalogItems: CatalogItem[] = [
     ],
     accent: "cyan",
     github: "https://github.com/RoshanVarma706/boilerplate-sea-level-predictor",
+    chart: {
+      kind: "trend",
+      xLabels: ["1880", "1920", "1960", "2000", "2050"],
+      values: [
+        { y: 0 },
+        { y: 1.2 },
+        { y: 2.8 },
+        { y: 4.4 },
+        { y: 5.8 },
+        { y: 7.2 },
+        { y: 9.1 },
+        { y: 11.3 },
+        { y: 13.8 },
+        { y: 16.7 },
+        { y: 19.9, mark: true },
+        { y: 23.5 },
+        { y: 27.4 },
+        { y: 31.6 },
+        { y: 36.2, mark: true },
+        { y: 41.2 },
+      ],
+    },
   },
   {
     id: "page-view-time-series-visualizer",
@@ -583,6 +647,14 @@ export const catalogItems: CatalogItem[] = [
     accent: "violet",
     github:
       "https://github.com/RoshanVarma706/boilerplate-page-view-time-series-visualizer",
+    chart: {
+      kind: "monthly",
+      xLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      values: [
+        { y: 42 }, { y: 48 }, { y: 51 }, { y: 57 }, { y: 63 }, { y: 72 },
+        { y: 68 }, { y: 85 }, { y: 91 }, { y: 108 }, { y: 96 }, { y: 116 },
+      ],
+    },
   },
   {
     id: "medical-data-visualizer",
@@ -608,6 +680,35 @@ export const catalogItems: CatalogItem[] = [
     accent: "amber",
     github:
       "https://github.com/RoshanVarma706/boilerplate-medical-data-visualizer",
+    chart: {
+      kind: "scatter",
+      xLabels: ["145", "155", "165", "175", "185"],
+      values: [
+        { x: 146, y: 31, series: 0 }, { x: 151, y: 35, series: 1 },
+        { x: 152, y: 40.5, series: 1 }, { x: 154, y: 34.5, series: 1 },
+        { x: 154.5, y: 29, series: 0 }, { x: 156, y: 35.5, series: 1 },
+        { x: 157, y: 46.5, series: 0 }, { x: 157, y: 24, series: 0 },
+        { x: 158, y: 40, series: 0 }, { x: 158.5, y: 39.5, series: 0 },
+        { x: 159, y: 35, series: 1 }, { x: 160, y: 30, series: 0 },
+        { x: 160.5, y: 48.5, series: 0 }, { x: 161, y: 48, series: 1 },
+        { x: 161.5, y: 40.5, series: 0 }, { x: 162, y: 55.5, series: 0 },
+        { x: 162.5, y: 44.5, series: 1 }, { x: 163, y: 48.5, series: 1 },
+        { x: 163.5, y: 36.5, series: 1 }, { x: 164, y: 32.5, series: 1 },
+        { x: 164.5, y: 38.5, series: 0 }, { x: 165, y: 46.5, series: 1 },
+        { x: 165.5, y: 37, series: 0 }, { x: 166, y: 40, series: 1 },
+        { x: 166.5, y: 39.5, series: 0 }, { x: 167, y: 47, series: 0 },
+        { x: 167.5, y: 48.5, series: 0 }, { x: 168, y: 38.5, series: 0 },
+        { x: 168.5, y: 44.5, series: 1 }, { x: 169, y: 47.5, series: 0 },
+        { x: 169.5, y: 42.5, series: 1 }, { x: 170, y: 54, series: 0 },
+        { x: 170.5, y: 46, series: 0 }, { x: 171, y: 50, series: 0 },
+        { x: 171.5, y: 44.5, series: 1 }, { x: 172, y: 41.5, series: 1 },
+        { x: 173, y: 50, series: 0 }, { x: 173.5, y: 43.5, series: 0 },
+        { x: 174, y: 42.5, series: 1 }, { x: 174.5, y: 49.5, series: 0 },
+        { x: 175, y: 41, series: 1 }, { x: 175.5, y: 40, series: 0 },
+        { x: 176.5, y: 51, series: 0 }, { x: 180, y: 48.5, series: 0 },
+        { x: 180, y: 33.5, series: 1 }, { x: 187, y: 44.5, series: 1 },
+      ],
+    },
   },
   {
     id: "demographic-data-analyzer",
@@ -633,6 +734,13 @@ export const catalogItems: CatalogItem[] = [
     accent: "emerald",
     github:
       "https://github.com/RoshanVarma706/boilerplate-demographic-data-analyzer",
+    chart: {
+      kind: "bars",
+      xLabels: ["HS", "Some college", "Associate", "Bachelor", "Master", "Doctorate"],
+      values: [
+        { y: 19 }, { y: 22 }, { y: 15 }, { y: 29 }, { y: 11 }, { y: 4 },
+      ],
+    },
   },
   {
     id: "mean-variance-std-calculator",
@@ -658,6 +766,15 @@ export const catalogItems: CatalogItem[] = [
     accent: "cyan",
     github:
       "https://github.com/RoshanVarma706/boilerplate-mean-variance-standard-deviation-calculator",
+    chart: {
+      kind: "grouped",
+      xLabels: ["X₁", "X₂", "X₃"],
+      values: [
+        { y: 4, group: 0 }, { y: 1.4, group: 0 },
+        { y: 5.7, group: 1 }, { y: 2.1, group: 1 },
+        { y: 7, group: 2 }, { y: 0.9, group: 2 },
+      ],
+    },
   },
 ];
 

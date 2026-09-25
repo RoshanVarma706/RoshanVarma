@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { CommentsSection } from "@/components/CommentsSection";
 import ParticleField from "@/components/ParticleField";
+import { ProjectChart } from "@/components/ProjectChart";
 import { SiteHeader } from "@/components/SiteHeader";
 import { accentClasses } from "@/lib/accent";
 import { cn } from "@/lib/utils";
@@ -125,6 +126,11 @@ export default function WorkDetail() {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {item.overview}
                 </p>
+                {item.chart && (
+                  <div className="mt-5 max-w-md overflow-hidden rounded-xl">
+                    <ProjectChart chart={item.chart} title={item.title} />
+                  </div>
+                )}
               </section>
 
               <section className="glass-card p-6">

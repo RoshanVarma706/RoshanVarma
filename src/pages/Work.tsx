@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import ParticleField from "@/components/ParticleField";
+import { ProjectChart } from "@/components/ProjectChart";
 import { SiteHeader } from "@/components/SiteHeader";
 import { cn } from "@/lib/utils";
 import {
@@ -33,7 +34,7 @@ export default function Work() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return catalogItems.filter((item) => {
+    const filtered = catalogItems.filter((item) => {
       if (kind !== "all" && item.kind !== kind) return false;
       if (!q) return true;
       const haystack = [
@@ -47,6 +48,10 @@ export default function Work() {
         .toLowerCase();
       return haystack.includes(q);
     });
+    // Chronological order (oldest first) using the first year in each period.
+    return [...filtered].sort(
+      (a, b) => yearOf(a.period) - yearOf(b.period),
+    );
   }, [query, kind]);
 
   const counts = useMemo(() => {
@@ -150,6 +155,12 @@ export default function Work() {
   );
 }
 
+/** Extracts the first 4-digit year from a period string like "May 2025 – Oct 2025". */
+function yearOf(period: string) {
+  const match = period.match(/\d{4}/);
+  return match ? parseInt(match[0], 10) : 0;
+}
+
 function CatalogCard({ item }: { item: CatalogItem }) {
   return (
     <Link
@@ -172,6 +183,12 @@ function CatalogCard({ item }: { item: CatalogItem }) {
         {item.title}
       </h2>
       <p className="mt-1 text-xs text-muted-foreground">{item.subtitle}</p>
+
+      {item.chart && (
+        <div className="mt-3 overflow-hidden rounded-lg">
+          <ProjectChart chart={item.chart} title={item.title} />
+        </div>
+      )}
 
       <p className="mt-3 line-clamp-3 flex-1 text-[13px] leading-relaxed text-muted-foreground">
         {item.summary}
