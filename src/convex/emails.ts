@@ -1,7 +1,8 @@
 "use node";
 
-import { internalAction } from "./_generated/server";
+import { action } from "./_generated/server";
 import { v } from "convex/values";
+import { internal } from "./_generated/api";
 
 /** All contact-form messages are emailed here. */
 const NOTIFY_EMAIL = "roshanvarma706@gmail.com";
@@ -9,27 +10,49 @@ const NOTIFY_EMAIL = "roshanvarma706@gmail.com";
 // Swap to your own verified domain later, e.g. "Portfolio <hi@roshanvarma.dev>".
 const FROM = "Portfolio Contact <onboarding@resend.dev>";
 
+// Simple abuse guard: this action is publicly callable, so bound the
+// notification volume per sender identity per day.
+const MAX_PER_EMAIL_PER_DAY = 5;
+
 /**
- * Emails Roshan a notification whenever someone submits the contact form.
- * Runs as an internal action (Node runtime) because it calls an external API.
- * Scheduled fire-and-forget by `portfolio.sendMessage`, so a mail failure
- * never blocks or fails the visitor's submission.
+ * Sends the contact-form notification email to Roshan immediately (no
+ * scheduler hop, which can lag seconds-to-minutes on the free tier). The
+ * client calls this fire-and-forget right after the message is stored, so
+ * mail typically goes out within a second or two.
+ *
+ * To keep it fast AND safe it is rate-limited per sender email; the message
+ * itself is already durably stored by `portfolio.sendMessage`.
  */
-export const sendContactNotification = internalAction({
+export const sendContactNotification = action({
   args: {
     name: v.string(),
     email: v.string(),
     subject: v.optional(v.string()),
     body: v.string(),
   },
-  handler: async (_ctx, args) => {
+  handler: async (ctx, args) => {
+    // ---- abuse guard: max N notification emails per sender per day ----
+    const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+    const recent = await ctx.runQuery(internal.emailHelpers.countRecentForEmail, {
+      email: args.email.trim().toLowerCase(),
+      since: dayAgo,
+    });
+    if (recent >= MAX_PER_EMAIL_PER_DAY) {
+      // Silently skip extra notifications; the messages are still stored
+      // and visible in the signed-in dashboard.
+      console.warn(
+        `[emails] Rate limit hit for ${args.email} — notification skipped`,
+      );
+      return { sent: false as const, reason: "rate_limited" as const };
+    }
+
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
       console.warn(
         "[emails] RESEND_API_KEY is not set — message saved but no email " +
           "was sent. Set it with: bunx convex env set RESEND_API_KEY re_...",
       );
-      return { sent: false as const };
+      return { sent: false as const, reason: "missing_key" as const };
     }
 
     const subject = args.subject
@@ -105,3 +128,8 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
+
+// ---------------------------------------------------------------------------
+// The rate-limit helper query lives in emailHelpers.ts (queries can't run in
+// this "use node" module — actions only).
+// ---------------------------------------------------------------------------

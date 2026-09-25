@@ -1,8 +1,8 @@
 # Roshan's Data Dashboard
 
-A premium dark-mode data analyst portfolio built as a futuristic analytics dashboard — glassmorphic bento grid, deep navy theme, neon accents, and a searchable project catalog with per-project detail pages, charts, comments, and a recruiter dashboard.
+A premium dark-mode data analyst portfolio built as a futuristic analytics dashboard — glassmorphic bento grid, deep navy theme, neon accents, and a searchable project catalog with per-project detail pages, charts, and a recruiter dashboard.
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind v4 · shadcn/ui · Convex (backend + auth) · Framer Motion
+**Stack:** React 19 · TypeScript · Vite · Tailwind v4 · shadcn/ui · Convex (backend + auth) · Framer Motion · Resend (contact-form email)
 
 ---
 
@@ -11,6 +11,7 @@ A premium dark-mode data analyst portfolio built as a futuristic analytics dashb
 ### 1. Prerequisites
 - [Node.js](https://nodejs.org) 20+ (or [Bun](https://bun.sh))
 - A [Convex](https://convex.dev) account (free tier works)
+- A [Resend](https://resend.com) API key (for contact-form email)
 
 ### 2. Install
 ```bash
@@ -47,7 +48,7 @@ VITE_CONVEX_URL=https://<your-deployment>.convex.cloud
 required. (Convex server-side variables like `CONVEX_SITE_URL` are set in the
 Convex dashboard, not in files.)
 
-The app fails fast with a clear error at startup if `VITE_CONVEX_URL` is
+The app shows a clear "Setup incomplete" screen if `VITE_CONVEX_URL` is
 missing — no blank-page debugging.
 
 > **Note on `src/convex/_generated/`:** these Convex-generated files are
@@ -55,6 +56,32 @@ missing — no blank-page debugging.
 > typecheck and build without an authenticated `convex dev` run. After you
 > add or change Convex functions, run `bunx convex dev --once` locally and
 > commit the regenerated files before pushing.
+
+---
+
+## Contact-form email notifications
+
+Contact-form submissions are stored in Convex **and** emailed to
+`roshanvarma706@gmail.com` via [Resend](https://resend.com).
+
+**How it flows:** the store mutation resolves in ~200ms, the client
+fire-and-forgets the email action, and Resend typically accepts the message
+in 1–2s. The recruiter's success toast is instant — the UI never waits on
+the mail provider. Rate limit: max 5 notification emails per sender email
+per day (extra messages are still stored, just not emailed).
+
+Enable/set the email key on your **Convex deployment**:
+
+```bash
+bunx convex env set RESEND_API_KEY re_...   # from resend.com/api-keys
+```
+
+Without the key, messages are still saved and visible in your signed-in
+dashboard — they just don't email. Until you verify your own domain, mail
+arrives from Resend's `onboarding@resend.dev` test sender, which can only
+deliver **to your own account's email** — sign up at resend.com with
+`roshanvarma706@gmail.com`. A `reply_to` header routes replies straight to
+the recruiter's inbox.
 
 ---
 
@@ -110,8 +137,8 @@ baked in at **build time**, so adding the variable requires a rebuild:
    redeploy re-reads env vars only because it re-runs the build — make sure
    "Use existing Build Cache" is unchecked).
 
-The app now renders a visible "Setup incomplete" screen instead of a blank
-page when this variable is missing, so the cause is obvious in the browser.
+The app renders a visible "Setup incomplete" screen instead of a blank page
+when this variable is missing, so the cause is obvious in the browser.
 
 **404 / SPA rewrite issues on deep links**
 
@@ -142,7 +169,6 @@ src/
     ProjectChart.tsx              SVG charts (trend, scatter, bars, grouped…)
     SiteHeader.tsx                Top navigation
     ContactCard.tsx               "Let's talk data" message form
-    CommentsSection.tsx           Comment threads (Convex-backed)
     ParticleField.tsx             Background particle network canvas
     RequireAuth.tsx               Protected-route wrapper
   hooks/
@@ -151,6 +177,8 @@ src/
   convex/
     schema.ts                     Tables: users, messages, comments
     portfolio.ts                  Queries/mutations for messages & comments
+    emails.ts                     Contact-notification email action (Resend)
+    emailHelpers.ts               Rate-limit helper query
     auth.ts / auth.config.ts      Auth providers (email OTP + anonymous)
     http.ts                       Auth HTTP routes
     _generated/                   Convex codegen (api, server) — committed

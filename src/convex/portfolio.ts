@@ -1,7 +1,6 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { internal } from "./_generated/api";
 
 const MAX_BODY_LENGTH = 2000;
 const MAX_NAME_LENGTH = 80;
@@ -52,7 +51,7 @@ export const sendMessage = mutation({
 
     const userId = await getAuthUserId(ctx);
 
-    const messageId = await ctx.db.insert("messages", {
+    return await ctx.db.insert("messages", {
       name,
       email,
       subject: args.subject?.trim().slice(0, 120) || undefined,
@@ -60,20 +59,16 @@ export const sendMessage = mutation({
       userId: userId ?? undefined,
       status: "new",
     });
-
-    // Fire-and-forget email notification to roshanvarma706@gmail.com.
-    // Scheduled so an email-provider hiccup never fails the visitor's
-    // submission; the message is already durably stored above.
-    await ctx.scheduler.runAfter(0, internal.emails.sendContactNotification, {
-      name,
-      email,
-      subject: args.subject?.trim().slice(0, 120) || undefined,
-      body,
-    });
-
-    return messageId;
   },
 });
+
+/**
+ * The client fires `sendContactNotification` right after this mutation
+ * resolves — see ContactCard.tsx. Keeping the email out of the mutation
+ * path means the visitor's submit resolves instantly, and dropping the
+ * scheduler hop means the email itself goes out in ~1–2s instead of
+ * waiting in Convex's scheduled-function queue.
+ */
 
 /** Add a comment to an item thread. Anyone may comment. */
 export const addComment = mutation({

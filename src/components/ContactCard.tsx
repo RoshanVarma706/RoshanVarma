@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useMutation } from "convex/react";
+import { useAction, useMutation } from "convex/react";
 import { CalendarClock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -15,6 +15,7 @@ const inputClasses =
 /** "Message me" card — signs nothing in, stores the note in Convex. */
 export function ContactCard() {
   const sendMessage = useMutation(api.portfolio.sendMessage);
+  const sendEmail = useAction(api.emails.sendContactNotification);
   const { user } = useAuth();
 
   const [subject, setSubject] = useState("");
@@ -32,12 +33,21 @@ export function ContactCard() {
     const senderName = String(data.get("name") ?? "").trim();
     const senderEmail = String(data.get("email") ?? "").trim();
     setSubmitting(true);
+    const payload = {
+      name: senderName,
+      email: senderEmail,
+      subject: subject || undefined,
+      body,
+    };
     try {
-      await sendMessage({
-        name: senderName,
-        email: senderEmail,
-        subject: subject || undefined,
-        body,
+      // 1. Store the message — resolves in milliseconds.
+      await sendMessage(payload);
+      // 2. Fire the email notification without waiting for it. The success
+      //    toast shows immediately, so the UX never blocks on the mail
+      //    provider; mail failures are logged server-side and the message is
+      //    still in the dashboard, never surfaced as an error to recruiters.
+      void sendEmail(payload).catch((mailError) => {
+        console.error("Email notification failed:", mailError);
       });
       toast.success(
         "Message sent — it's in my inbox. I'll get back to you soon.",
