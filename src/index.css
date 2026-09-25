@@ -161,7 +161,10 @@
   }
 }
 
-/* Glassmorphic bento card with glowing 1px border */
+/* Glassmorphic bento card with glowing 1px border.
+   Wrapped in @layer components so Tailwind utilities (rounded-full, p-*, etc.)
+   can override individual properties when combined with the class. */
+@layer components {
 .glass-card {
   background: linear-gradient(150deg, oklch(0.27 0.05 262 / 0.55), oklch(0.18 0.035 266 / 0.55));
   -webkit-backdrop-filter: blur(16px);
@@ -249,4 +252,5 @@
       "toolkit credentials credentials projects";
     grid-template-rows: auto auto;
   }
+}
 }

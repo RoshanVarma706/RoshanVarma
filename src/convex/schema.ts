@@ -32,12 +32,24 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // add other tables here
+    // Contact / recruiting messages sent from the landing page contact card.
+    messages: defineTable({
+      name: v.string(),
+      email: v.string(),
+      subject: v.optional(v.string()),
+      body: v.string(),
+      userId: v.optional(v.id("users")),
+      status: v.optional(v.union(v.literal("new"), v.literal("read"), v.literal("archived"))),
+    }).index("by_user", ["userId"]),
 
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    // Discussion threads attached to catalog items (projects, certifications,
+    // experience entries). Comments can be anonymous or from a signed-in user.
+    comments: defineTable({
+      itemId: v.string(),
+      author: v.string(),
+      body: v.string(),
+      userId: v.optional(v.id("users")),
+    }).index("by_item", ["itemId"]),
   },
   {
     schemaValidation: false,

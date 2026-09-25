@@ -17,6 +17,7 @@ import {
 export type AccentKey = "cyan" | "amber" | "violet" | "emerald";
 
 export const profile = {
+  brand: "Roshan's Data Dashboard",
   name: "Roshan Varma",
   role: "Data Analyst",
   headline: "SQL · Python · Power BI",
@@ -249,4 +250,247 @@ export const education = {
   cgpa: "8.72",
   cgpaMax: "10.0",
   cgpaPercent: 87.2,
+};
+
+/* ------------------------------------------------------------------ */
+/* Catalog: every portfolio entry as a searchable, linkable item      */
+/* ------------------------------------------------------------------ */
+
+export type CatalogKind = "project" | "certification" | "experience";
+
+export type CatalogMetric = { value: string; label: string };
+
+export type CatalogItem = {
+  id: string;
+  kind: CatalogKind;
+  title: string;
+  subtitle: string;
+  period: string;
+  tags: string[];
+  summary: string;
+  overview: string;
+  highlights: string[];
+  metrics: CatalogMetric[];
+  accent: AccentKey;
+};
+
+export const catalogItems: CatalogItem[] = [
+  {
+    id: "ecommerce-customer-behavior",
+    kind: "project",
+    title: "E-Commerce Customer Behavior Analysis",
+    subtitle: "Power BI dashboard over 1,952 Superstore orders",
+    period: "2025",
+    tags: ["Power BI", "SQL", "Python", "Pandas", "Cohorts"],
+    summary:
+      "An interactive Power BI dashboard that turns raw Superstore orders into a clear picture of who buys, what sells, and when revenue peaks.",
+    overview:
+      "The Superstore dataset is a messy, realistic slice of US retail: 1,952 orders with missing values, inconsistent fields, and overlapping time periods. I cleaned and standardized the data with Pandas and SQL, then modeled it for Power BI so every visual filters consistently. The final dashboard lets a business user move from a company-wide revenue view down to a single customer segment in two clicks.",
+    highlights: [
+      "Cleaned and analyzed 1,952 Superstore US orders using Pandas and SQL — handling missing values, standardizing fields, and running structured data mining.",
+      "Built an interactive Power BI dashboard covering customer segmentation, purchase frequency, top products, discount impact, and monthly and yearly revenue trends.",
+      "Analyzed customer cohorts, retention behavior, and journeys with category, region, and time-based breakdowns tied back to core business KPIs.",
+    ],
+    metrics: [
+      { value: "1,952", label: "orders cleaned & modeled" },
+      { value: "3", label: "segmentation dimensions" },
+      { value: "2 clicks", label: "from overview to segment" },
+    ],
+    accent: "cyan",
+  },
+  {
+    id: "crypto-trader-sentiment",
+    kind: "project",
+    title: "Crypto Trader Sentiment Analysis",
+    subtitle: "211K trades scored against the Fear & Greed Index",
+    period: "2025",
+    tags: ["Python", "Pandas", "SQL", "Matplotlib", "Statistics"],
+    summary:
+      "A statistical study of 211,224 Hyperliquid trades that asks a simple question: does market fear actually change how traders behave?",
+    overview:
+      "I joined a full transactional export of Hyperliquid trades — 211,224 rows — with 2,644 days of Fear & Greed Index history, then computed trader-level metrics such as daily PnL, win rate, and long/short ratio. Grouping traders by behavior made it possible to test whether sentiment regimes coincide with measurable shifts in risk appetite, and Matplotlib visualizations made those shifts easy to see.",
+    highlights: [
+      "Analyzed 211,224 Hyperliquid trades against a 2,644-day Fear & Greed Index, mining large transactional datasets for statistically meaningful patterns.",
+      "Built trader-level metrics — daily PnL, win rate, and long/short ratio — plus behavioral segmentation to connect market sentiment with trading decisions.",
+      "Summarized findings with Matplotlib so non-technical readers could follow the sentiment-to-behavior story at a glance.",
+    ],
+    metrics: [
+      { value: "211,224", label: "trades analyzed" },
+      { value: "2,644", label: "days of sentiment data" },
+      { value: "4", label: "trader behavior metrics" },
+    ],
+    accent: "violet",
+  },
+  {
+    id: "ai-text-summarization",
+    kind: "project",
+    title: "AI-Powered Text Summarization Platform",
+    subtitle: "BART transformer served over a Flask REST API",
+    period: "2025",
+    tags: ["Python", "BART", "Flask", "ROUGE", "REST API"],
+    summary:
+      "A transformer-based NLP service that condenses long documents and proves its quality with ROUGE scores, not vibes.",
+    overview:
+      "This project wraps the BART summarization model in a production-shaped service: a Flask REST API that accepts raw text, returns a concise summary, and reports the ROUGE metrics used to evaluate output quality. Building it meant handling tokenization limits, request validation, and latency — the unglamorous engineering that separates a notebook demo from an application.",
+    highlights: [
+      "Built a transformer-based NLP application using BART behind a Flask REST API for automated text summarization.",
+      "Evaluated model performance with ROUGE metrics, benchmarking summary quality against reference texts.",
+      "Worked across the full NLP pipeline — data preparation, inference, and API-based delivery — with an eye on production constraints.",
+    ],
+    metrics: [
+      { value: "BART", label: "transformer backbone" },
+      { value: "ROUGE", label: "quality evaluation" },
+      { value: "REST", label: "API delivery layer" },
+    ],
+    accent: "amber",
+  },
+  {
+    id: "freelance-data-analyst",
+    kind: "experience",
+    title: "Freelance Data Analyst",
+    subtitle: "Self-employed · Freelancer.com — Remote",
+    period: "May 2025 – Oct 2025",
+    tags: ["Python", "SQL", "Power BI", "ETL", "EDA"],
+    summary:
+      "End-to-end analytics engagements for e-commerce clients: clean the data, automate the pipeline, and put the KPIs in front of stakeholders.",
+    overview:
+      "Working directly with e-commerce clients meant owning the full analytics loop — from agreeing on the questions, to cleaning raw exports, to shipping dashboards stakeholders actually checked every week. Datasets ran to 15K–18K rows per engagement, and every pipeline included validation checks so the numbers could be trusted before they were presented.",
+    highlights: [
+      "Delivered end-to-end analytics for e-commerce clients, cleaning and transforming 15K–18K row datasets with Python and SQL while applying validation checks to maintain data quality and integrity.",
+      "Built KPI dashboards and automated analytical workflows to monitor revenue, customer behavior, sales performance, and operational metrics for business stakeholders.",
+      "Performed EDA, data mining, customer segmentation, cohort analysis, trend analysis, and anomaly detection to identify patterns in customer and business data.",
+    ],
+    metrics: [
+      { value: "15K–18K", label: "rows per client dataset" },
+      { value: "6 mo", label: "of client engagements" },
+      { value: "100%", label: "pipelines with validation" },
+    ],
+    accent: "violet",
+  },
+  {
+    id: "catalogue-executive",
+    kind: "experience",
+    title: "Catalogue Executive",
+    subtitle: "Parnassian Ventures — Ahmedabad, India",
+    period: "Dec 2024 – Mar 2025",
+    tags: ["Excel", "Macros", "Pivot Tables", "Data Validation"],
+    summary:
+      "Automated catalogue validation across 1,000+ SKUs — 60% less manual review, 25% better search visibility, measurably fewer returns.",
+    overview:
+      "Catalogue work is data quality work. I rebuilt manual review processes into automated Excel workflows using formulas, macros, and pivot tables, then standardized product metadata through systematic classification and validation. The impact showed up in three places: reviewers spent far less time checking listings, customers found products more easily, and fewer orders came back.",
+    highlights: [
+      "Built automated Excel validation workflows using formulas, macros, and pivot tables, reducing manual review time by 60% while maintaining 99%+ data accuracy across 1,000+ SKUs.",
+      "Standardized product metadata through systematic data classification and validation, improving search visibility by 25%.",
+      "Raised operational efficiency by 20% and reduced returns by 15% through cleaner, more consistent product data.",
+    ],
+    metrics: [
+      { value: "60%", label: "less manual review time" },
+      { value: "99%+", label: "data accuracy maintained" },
+      { value: "1,000+", label: "SKUs covered" },
+    ],
+    accent: "violet",
+  },
+  {
+    id: "data-analysis-with-python",
+    kind: "certification",
+    title: "Data Analysis with Python",
+    subtitle: "FreeCodeCamp — Sep 2026",
+    period: "Sep 2026",
+    tags: ["Python", "Pandas", "NumPy", "Matplotlib"],
+    summary:
+      "Certification covering the Python analysis stack: Pandas for wrangling, NumPy for computation, and Matplotlib for communication.",
+    overview:
+      "This certification validated hands-on work with the core Python data stack — reading messy data into Pandas, reshaping and aggregating it with NumPy-backed operations, and presenting the results in clean Matplotlib visualizations. The capstone projects emphasized explaining what the data shows, not just computing it.",
+    highlights: [
+      "Data wrangling and aggregation with Pandas on real, imperfect datasets.",
+      "Numerical computation and linear-algebra foundations with NumPy.",
+      "Visualization practice with Matplotlib, focused on readable, honest charts.",
+    ],
+    metrics: [
+      { value: "Pandas", label: "core toolkit" },
+      { value: "NumPy", label: "computation layer" },
+      { value: "Capstone", label: "graded projects" },
+    ],
+    accent: "amber",
+  },
+  {
+    id: "postman-api-fundamentals",
+    kind: "certification",
+    title: "Postman API Fundamentals Student Expert",
+    subtitle: "Postman — Nov 2025",
+    period: "Nov 2025",
+    tags: ["REST APIs", "Postman", "Testing"],
+    summary:
+      "Formal training in designing, testing, and documenting API requests — the connective tissue of modern data pipelines.",
+    overview:
+      "APIs are how data moves. This certification covered request construction, environment variables, chained requests, and automated test scripts in Postman — the same workflows I use to validate REST endpoints feeding analytics pipelines.",
+    highlights: [
+      "Built and organized collections with environments and variables for reusable requests.",
+      "Wrote test scripts to assert response structure and catch regressions early.",
+      "Chained requests so one call's output feeds the next — mirroring real ETL steps.",
+    ],
+    metrics: [
+      { value: "REST", label: "API focus" },
+      { value: "Collections", label: "reusable workflows" },
+      { value: "Scripts", label: "automated tests" },
+    ],
+    accent: "amber",
+  },
+  {
+    id: "emerging-technologies",
+    kind: "certification",
+    title: "Emerging Technologies — IoT, CyberSecurity & SAP Analytics Cloud",
+    subtitle: "CodeUnnati · SAP CSR · Edunet Foundation — Feb 2025",
+    period: "Feb 2025",
+    tags: ["IoT", "CyberSecurity", "SAP Analytics Cloud"],
+    summary:
+      "A cross-disciplinary program spanning connected devices, security fundamentals, and cloud analytics on SAP.",
+    overview:
+      "This program connected three domains that increasingly overlap: IoT showed how sensor data is born, CyberSecurity covered how it must be protected, and SAP Analytics Cloud demonstrated where it ends up — modeled, visualized, and turned into dashboards for decision-makers.",
+    highlights: [
+      "IoT fundamentals: devices, data capture, and streaming into analytics platforms.",
+      "CyberSecurity essentials: threat models and hygiene for data in transit and at rest.",
+      "Hands-on SAP Analytics Cloud modeling and dashboard building.",
+    ],
+    metrics: [
+      { value: "3", label: "technology domains" },
+      { value: "SAP", label: "cloud analytics lab" },
+      { value: "Edunet", label: "foundation certified" },
+    ],
+    accent: "amber",
+  },
+  {
+    id: "python-sql-data-science",
+    kind: "certification",
+    title: "Python & SQL for Data Science",
+    subtitle: "Scaler Academy — Oct 2024",
+    period: "Oct 2024",
+    tags: ["Python", "SQL", "Statistics", "Data Science"],
+    summary:
+      "The twin foundations of analytics work: rigorous SQL querying and Python-based statistical analysis.",
+    overview:
+      "Scaler's program drilled the two languages every analyst lives in. On the SQL side: joins, CTEs, and window functions for complex reporting queries. On the Python side: statistics and data manipulation for exploratory analysis. Everything was assessed through graded problem sets rather than multiple choice.",
+    highlights: [
+      "Advanced SQL: joins, CTEs, window functions, and query optimization habits.",
+      "Python for statistics, aggregation, and exploratory data analysis.",
+      "Graded problem sets modeled on real analytics requests.",
+    ],
+    metrics: [
+      { value: "2", label: "core languages" },
+      { value: "Window fn", label: "SQL depth" },
+      { value: "Graded", label: "assessment style" },
+    ],
+    accent: "amber",
+  },
+];
+
+export function getCatalogItem(id: string | undefined): CatalogItem | undefined {
+  if (!id) return undefined;
+  return catalogItems.find((item) => item.id === id);
+}
+
+export const catalogKindLabels: Record<CatalogKind, string> = {
+  project: "Project",
+  certification: "Certification",
+  experience: "Experience",
 };
