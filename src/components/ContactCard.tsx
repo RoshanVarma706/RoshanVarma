@@ -7,7 +7,7 @@ import { useAction, useMutation } from "convex/react";
 import { CalendarClock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { profile } from "@/data/portfolio";
+import { profile } from "@/data/Roshan_Varma_DataAnalyst";
 
 const inputClasses =
   "border-white/12 bg-white/[0.04] placeholder:text-muted-foreground/70";
