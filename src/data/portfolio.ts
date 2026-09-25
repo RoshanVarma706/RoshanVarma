@@ -325,6 +325,8 @@ export type CatalogItem = {
   github?: string;
   /** Decorative SVG chart illustrating the project's analysis pattern. */
   chart?: ProjectChart;
+  /** Publication date (ISO) used for latest-first catalog ordering. */
+  published?: string;
 };
 
 export type ProjectChart =
@@ -350,6 +352,7 @@ export const catalogItems: CatalogItem[] = [
     title: "E-Commerce Customer Behavior Analysis",
     subtitle: "Power BI dashboard over 1,952 Superstore orders",
     period: "2025",
+    published: "2025-08-01",
     tags: ["Power BI", "SQL", "Python", "Pandas", "Cohorts"],
     summary:
       "An interactive Power BI dashboard that turns raw Superstore orders into a clear picture of who buys, what sells, and when revenue peaks.",
@@ -381,6 +384,7 @@ export const catalogItems: CatalogItem[] = [
     title: "Crypto Trader Sentiment Analysis",
     subtitle: "211K trades scored against the Fear & Greed Index",
     period: "2025",
+    published: "2025-07-01",
     tags: ["Python", "Pandas", "SQL", "Matplotlib", "Statistics"],
     summary:
       "A statistical study of 211,224 Hyperliquid trades that asks a simple question: does market fear actually change how traders behave?",
@@ -411,6 +415,7 @@ export const catalogItems: CatalogItem[] = [
     title: "AI-Powered Text Summarization Platform",
     subtitle: "BART transformer served over a Flask REST API",
     period: "2025",
+    published: "2025-06-01",
     tags: ["Python", "BART", "Flask", "ROUGE", "REST API"],
     summary:
       "A transformer-based NLP service that condenses long documents and proves its quality with ROUGE scores, not vibes.",
@@ -443,6 +448,7 @@ export const catalogItems: CatalogItem[] = [
     title: "Freelance Data Analyst",
     subtitle: "Self-employed · Freelancer.com — Remote",
     period: "May 2025 – Oct 2025",
+    published: "2025-05-01",
     tags: ["Python", "SQL", "Power BI", "ETL", "EDA"],
     summary:
       "End-to-end analytics engagements for e-commerce clients: clean the data, automate the pipeline, and put the KPIs in front of stakeholders.",
@@ -466,6 +472,7 @@ export const catalogItems: CatalogItem[] = [
     title: "Catalogue Executive",
     subtitle: "Parnassian Ventures — Ahmedabad, India",
     period: "Dec 2024 – Mar 2025",
+    published: "2024-12-01",
     tags: ["Excel", "Macros", "Pivot Tables", "Data Validation"],
     summary:
       "Automated catalogue validation across 1,000+ SKUs — 60% less manual review, 25% better search visibility, measurably fewer returns.",
@@ -489,6 +496,7 @@ export const catalogItems: CatalogItem[] = [
     title: "Data Analysis with Python",
     subtitle: "FreeCodeCamp — Sep 2026",
     period: "Sep 2026",
+    published: "2026-09-15",
     tags: ["Python", "Pandas", "NumPy", "Matplotlib"],
     summary:
       "Certification covering the Python analysis stack: Pandas for wrangling, NumPy for computation, and Matplotlib for communication.",
@@ -512,6 +520,7 @@ export const catalogItems: CatalogItem[] = [
     title: "Postman API Fundamentals Student Expert",
     subtitle: "Postman — Nov 2025",
     period: "Nov 2025",
+    published: "2025-11-01",
     tags: ["REST APIs", "Postman", "Testing"],
     summary:
       "Formal training in designing, testing, and documenting API requests — the connective tissue of modern data pipelines.",
@@ -535,6 +544,7 @@ export const catalogItems: CatalogItem[] = [
     title: "Emerging Technologies — IoT, CyberSecurity & SAP Analytics Cloud",
     subtitle: "CodeUnnati · SAP CSR · Edunet Foundation — Feb 2025",
     period: "Feb 2025",
+    published: "2025-02-01",
     tags: ["IoT", "CyberSecurity", "SAP Analytics Cloud"],
     summary:
       "A cross-disciplinary program spanning connected devices, security fundamentals, and cloud analytics on SAP.",
@@ -558,6 +568,7 @@ export const catalogItems: CatalogItem[] = [
     title: "Python & SQL for Data Science",
     subtitle: "Scaler Academy — Oct 2024",
     period: "Oct 2024",
+    published: "2024-10-01",
     tags: ["Python", "SQL", "Statistics", "Data Science"],
     summary:
       "The twin foundations of analytics work: rigorous SQL querying and Python-based statistical analysis.",
@@ -582,7 +593,8 @@ export const catalogItems: CatalogItem[] = [
     kind: "project",
     title: "Sea Level Predictor",
     subtitle: "Regression forecast of global sea level rise through 2050",
-    period: "2024",
+    period: "Sep 19, 2026",
+    published: "2026-09-19",
     tags: ["Python", "Pandas", "SciPy", "Matplotlib", "Regression"],
     summary:
       "Linear regression on a century of EPA sea-level data, projecting rise through 2050 with two fitted trend lines.",
@@ -628,7 +640,8 @@ export const catalogItems: CatalogItem[] = [
     kind: "project",
     title: "Page View Time Series Visualizer",
     subtitle: "Outlier-cleaned time series analysis of forum page views",
-    period: "2024",
+    period: "Sep 2026",
+    published: "2026-09-01",
     tags: ["Python", "Pandas", "Seaborn", "Matplotlib", "Time Series"],
     summary:
       "Line, bar, and box-plot analysis of freeCodeCamp forum traffic (2016–2019), with quantile-based outlier cleaning.",
@@ -661,7 +674,8 @@ export const catalogItems: CatalogItem[] = [
     kind: "project",
     title: "Medical Data Visualizer",
     subtitle: "Clinical features engineered and plotted for cardiovascular risk",
-    period: "2024",
+    period: "Sep 2026",
+    published: "2026-09-01",
     tags: ["Python", "Pandas", "Seaborn", "Matplotlib", "Feature Engineering"],
     summary:
       "Feature engineering and categorical/heatmap visualization of 70K patient records to surface cardiovascular risk factors.",
@@ -715,7 +729,8 @@ export const catalogItems: CatalogItem[] = [
     kind: "project",
     title: "Demographic Data Analyzer",
     subtitle: "Census-bureau analysis of education, race, and income",
-    period: "2024",
+    period: "Sep 2026",
+    published: "2026-09-01",
     tags: ["Python", "Pandas", "EDA", "Statistics"],
     summary:
       "Pandas analysis of US census data answering demographic questions about education, occupation, and income thresholds.",
@@ -747,7 +762,8 @@ export const catalogItems: CatalogItem[] = [
     kind: "project",
     title: "Mean-Variance-Standard Deviation Calculator",
     subtitle: "NumPy matrix statistics across axes with strict validation",
-    period: "2024",
+    period: "Aug 2026",
+    published: "2026-08-01",
     tags: ["Python", "NumPy", "Linear Algebra", "Statistics"],
     summary:
       "A 3×3 matrix statistics utility computing mean, variance, and deviation along rows, columns, and flattened — with input validation.",

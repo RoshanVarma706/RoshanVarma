@@ -48,9 +48,9 @@ export default function Work() {
         .toLowerCase();
       return haystack.includes(q);
     });
-    // Chronological order (oldest first) using the first year in each period.
+    // Latest first, using the explicit published date (fallback: period year).
     return [...filtered].sort(
-      (a, b) => yearOf(a.period) - yearOf(b.period),
+      (a, b) => dateValueOf(b) - dateValueOf(a),
     );
   }, [query, kind]);
 
@@ -155,10 +155,11 @@ export default function Work() {
   );
 }
 
-/** Extracts the first 4-digit year from a period string like "May 2025 – Oct 2025". */
-function yearOf(period: string) {
-  const match = period.match(/\d{4}/);
-  return match ? parseInt(match[0], 10) : 0;
+/** Sort key: ISO published date when present, else the year parsed from period. */
+function dateValueOf(item: CatalogItem) {
+  if (item.published) return new Date(item.published).getTime();
+  const match = item.period.match(/\d{4}/);
+  return match ? new Date(`${match[0]}-01-01`).getTime() : 0;
 }
 
 function CatalogCard({ item }: { item: CatalogItem }) {
