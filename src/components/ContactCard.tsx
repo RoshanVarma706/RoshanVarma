@@ -39,7 +39,9 @@ export function ContactCard() {
         subject: subject || undefined,
         body,
       });
-      toast.success("Message sent — I'll get back to you soon.");
+      toast.success(
+        "Message sent — it's in my inbox. I'll get back to you soon.",
+      );
       setSubject("");
       setBody("");
     } catch (error) {
@@ -61,8 +63,8 @@ export function ContactCard() {
           </h2>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
             Recruiting for an analytics role, or need a freelance analyst for a
-            dataset? Send a note and I&rsquo;ll reply with next steps, timelines,
-            and honest answers about fit.
+            dataset? Send a note and it lands straight in my inbox — I&rsquo;ll
+            reply with next steps, timelines, and honest answers about fit.
           </p>
         </div>
 
