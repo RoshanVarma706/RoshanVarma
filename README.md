@@ -50,6 +50,12 @@ Convex dashboard, not in files.)
 The app fails fast with a clear error at startup if `VITE_CONVEX_URL` is
 missing — no blank-page debugging.
 
+> **Note on `src/convex/_generated/`:** these Convex-generated files are
+> **committed** to the repo so that clean clones (GitHub → Vercel) can
+> typecheck and build without an authenticated `convex dev` run. After you
+> add or change Convex functions, run `bunx convex dev --once` locally and
+> commit the regenerated files before pushing.
+
 ---
 
 ## Deploying to Vercel
@@ -125,6 +131,7 @@ src/
     portfolio.ts                  Queries/mutations for messages & comments
     auth.ts / auth.config.ts      Auth providers (email OTP + anonymous)
     http.ts                       Auth HTTP routes
+    _generated/                   Convex codegen (api, server) — committed
 ```
 
 **★ Editing your content:** nearly everything you'd want to change — text,
