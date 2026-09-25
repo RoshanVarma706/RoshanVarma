@@ -17,6 +17,7 @@ import {
   Briefcase,
   FolderGit2,
   Gauge,
+  Github,
 } from "lucide-react";
 import { Link, useParams } from "react-router";
 import NotFound from "./NotFound";
@@ -162,6 +163,22 @@ export default function WorkDetail() {
                     </span>
                   ))}
                 </div>
+                {item.github && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="mt-4 w-full gap-2 rounded-xl border-white/12 bg-white/[0.04]"
+                  >
+                    <a
+                      href={item.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Github className="size-4" />
+                      View source on GitHub
+                    </a>
+                  </Button>
+                )}
               </section>
 
               {related.length > 0 && (

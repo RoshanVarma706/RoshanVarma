@@ -28,7 +28,7 @@ export const profile = {
   email: "roshanvarma706@gmail.com",
   linkedin: "https://linkedin.com/in/roshan-varma-814034276",
   // TODO: add your GitHub profile URL here, e.g. "https://github.com/your-username"
-  github: "",
+  github: "https://github.com/RoshanVarma706",
   summary:
     "Data Analyst with strong technical expertise in SQL, Python, and BI — experienced in analyzing large datasets, data mining, ETL, and building KPI dashboards that turn complex data into actionable business insights with a focus on data quality, integrity, and analytical problem-solving.",
 };
@@ -321,6 +321,8 @@ export type CatalogItem = {
   highlights: string[];
   metrics: CatalogMetric[];
   accent: AccentKey;
+  /** Optional repository link shown on the detail page and catalog card. */
+  github?: string;
 };
 
 export const catalogItems: CatalogItem[] = [
@@ -530,6 +532,132 @@ export const catalogItems: CatalogItem[] = [
       { value: "Graded", label: "assessment style" },
     ],
     accent: "amber",
+  },
+
+  /* ---------------- freeCodeCamp data-analysis projects ---------------- */
+  {
+    id: "sea-level-predictor",
+    kind: "project",
+    title: "Sea Level Predictor",
+    subtitle: "Regression forecast of global sea level rise through 2050",
+    period: "2024",
+    tags: ["Python", "Pandas", "SciPy", "Matplotlib", "Regression"],
+    summary:
+      "Linear regression on a century of EPA sea-level data, projecting rise through 2050 with two fitted trend lines.",
+    overview:
+      "Using the EPA's global sea-level dataset (1880 onward), I built a scatter plot and fitted lines of best fit with SciPy's linregress — one across all data, one on post-2000 data to capture acceleration. Extending both trends to 2050 shows how the choice of baseline window changes the forecast, a small but real lesson in model assumptions.",
+    highlights: [
+      "Cleaned and plotted the EPA CSIRO adjusted sea-level series (1880–2013) with Pandas and Matplotlib.",
+      "Fitted two regression lines with SciPy linregress — full history vs. 2000-onward — and extended both to 2050.",
+      "Visualized the divergence between long-run and recent trend lines to show why baseline choice matters in forecasting.",
+    ],
+    metrics: [
+      { value: "133 yrs", label: "of EPA sea-level data" },
+      { value: "2", label: "regression models compared" },
+      { value: "2050", label: "forecast horizon" },
+    ],
+    accent: "cyan",
+    github: "https://github.com/RoshanVarma706/boilerplate-sea-level-predictor",
+  },
+  {
+    id: "page-view-time-series-visualizer",
+    kind: "project",
+    title: "Page View Time Series Visualizer",
+    subtitle: "Outlier-cleaned time series analysis of forum page views",
+    period: "2024",
+    tags: ["Python", "Pandas", "Seaborn", "Matplotlib", "Time Series"],
+    summary:
+      "Line, bar, and box-plot analysis of freeCodeCamp forum traffic (2016–2019), with quantile-based outlier cleaning.",
+    overview:
+      "Working with daily page-view counts from the freeCodeCamp forum, I cleaned the series by trimming observations outside the 2.5th–97.5th percentiles, then built three views: a monthly line plot, a yearly bar chart of average views per month, and a year-by-month box-plot grid that exposes seasonality and outliers. The box plots make growth trends and anomalous spikes immediately visible.",
+    highlights: [
+      "Indexed and parsed the raw CSV into a proper time series with Pandas, trimming outliers via quantile filtering.",
+      "Drew a line plot, per-year monthly averages bar chart, and a year-by-month box-plot grid with Seaborn.",
+      "Surfaced seasonal patterns and anomaly spikes that raw counts hide.",
+    ],
+    metrics: [
+      { value: "3", label: "chart types composed" },
+      { value: "2016–19", label: "years of daily data" },
+      { value: "2.5–97.5%", label: "quantile outlier trim" },
+    ],
+    accent: "violet",
+    github:
+      "https://github.com/RoshanVarma706/boilerplate-page-view-time-series-visualizer",
+  },
+  {
+    id: "medical-data-visualizer",
+    kind: "project",
+    title: "Medical Data Visualizer",
+    subtitle: "Clinical features engineered and plotted for cardiovascular risk",
+    period: "2024",
+    tags: ["Python", "Pandas", "Seaborn", "Matplotlib", "Feature Engineering"],
+    summary:
+      "Feature engineering and categorical/heatmap visualization of 70K patient records to surface cardiovascular risk factors.",
+    overview:
+      "On a dataset of 70,000 patient examinations, I engineered clinically meaningful features — BMI-derived overweight classification and normalized cholesterol/glucose binaries — then visualized their relationship with cardiovascular disease using a Seaborn categorical plot and a correlation heatmap. The heatmap required correct handling of masked duplicates so only clinically meaningful pairs remained.",
+    highlights: [
+      "Computed overweight status from height/weight (BMI > 25) and binarized cholesterol and glucose levels.",
+      "Built a melted categorical plot comparing feature prevalence across patients with and without cardiovascular disease.",
+      "Generated a cleaned correlation heatmap with an appropriate mask over redundant upper-triangle pairs.",
+    ],
+    metrics: [
+      { value: "70,000", label: "patient records processed" },
+      { value: "3", label: "engineered features" },
+      { value: "2", label: "publication-style plots" },
+    ],
+    accent: "amber",
+    github:
+      "https://github.com/RoshanVarma706/boilerplate-medical-data-visualizer",
+  },
+  {
+    id: "demographic-data-analyzer",
+    kind: "project",
+    title: "Demographic Data Analyzer",
+    subtitle: "Census-bureau analysis of education, race, and income",
+    period: "2024",
+    tags: ["Python", "Pandas", "EDA", "Statistics"],
+    summary:
+      "Pandas analysis of US census data answering demographic questions about education, occupation, and income thresholds.",
+    overview:
+      "Using the adult census dataset, I answered a battery of demographic questions with concise Pandas operations: race representation, average age by sex, the share holding Bachelor's degrees, and — the interesting one — whether advanced education actually correlates with earning above 50K, plus the country-level breakdown of that relationship. A clean exercise in chainable, readable groupby-filter-aggregate pipelines.",
+    highlights: [
+      "Computed race distribution, average age of men, and Bachelor's-degree share with value_counts and boolean masks.",
+      "Compared higher-education vs. lower-education percentages earning above 50K to test the education-income relationship.",
+      "Analyzed minimum work hours against rich-hour percentages and top countries of origin for high earners.",
+    ],
+    metrics: [
+      { value: "32K+", label: "census rows analyzed" },
+      { value: "9", label: "analytical questions answered" },
+      { value: "100%", label: "validated against test suite" },
+    ],
+    accent: "emerald",
+    github:
+      "https://github.com/RoshanVarma706/boilerplate-demographic-data-analyzer",
+  },
+  {
+    id: "mean-variance-std-calculator",
+    kind: "project",
+    title: "Mean-Variance-Standard Deviation Calculator",
+    subtitle: "NumPy matrix statistics across axes with strict validation",
+    period: "2024",
+    tags: ["Python", "NumPy", "Linear Algebra", "Statistics"],
+    summary:
+      "A 3×3 matrix statistics utility computing mean, variance, and deviation along rows, columns, and flattened — with input validation.",
+    overview:
+      "A compact NumPy exercise: accept exactly nine numbers, reshape into a 3×3 matrix, and compute mean, variance, standard deviation, max, min, and sum along both axes plus the flattened matrix — returning them in a structured dictionary. Includes a clear ValueError for wrong-length input, enforcing that good utilities fail loudly and early.",
+    highlights: [
+      "Reshaped a 9-element list into a 3×3 NumPy matrix and computed statistics along axis 0, axis 1, and flattened.",
+      "Returned results as a dictionary of row/column/flattened lists using vectorized NumPy operations.",
+      "Validated input length with an explicit ValueError — fail loudly before computing.",
+    ],
+    metrics: [
+      { value: "6", label: "statistics per axis" },
+      { value: "3×3", label: "matrix operations" },
+      { value: "100%", label: "vectorized, no loops" },
+    ],
+    accent: "cyan",
+    github:
+      "https://github.com/RoshanVarma706/boilerplate-mean-variance-standard-deviation-calculator",
   },
 ];
 

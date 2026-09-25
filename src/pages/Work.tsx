@@ -10,7 +10,7 @@ import {
   type CatalogKind,
 } from "@/data/portfolio";
 import { motion } from "framer-motion";
-import { ArrowUpRight, FolderOpen, Search, SearchX } from "lucide-react";
+import { ArrowUpRight, FolderOpen, Github, Search, SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 
@@ -190,10 +190,17 @@ function CatalogCard({ item }: { item: CatalogItem }) {
 
       <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-[11px] text-muted-foreground">
         <span className="font-mono">{item.period}</span>
-        <span className="inline-flex items-center gap-1 transition-colors group-hover:text-primary">
-          <FolderOpen className="size-3.5" />
-          Open detail page
-        </span>
+        {item.github ? (
+          <span className="inline-flex items-center gap-1 transition-colors group-hover:text-primary">
+            <Github className="size-3.5" />
+            View on GitHub
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 transition-colors group-hover:text-primary">
+            <FolderOpen className="size-3.5" />
+            Open detail page
+          </span>
+        )}
       </div>
     </Link>
   );
