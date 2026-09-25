@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useMutation } from "convex/react";
 import { CalendarClock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { profile } from "@/data/portfolio";
 
@@ -17,26 +17,28 @@ export function ContactCard() {
   const sendMessage = useMutation(api.portfolio.sendMessage);
   const { user } = useAuth();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   // Pre-fill for signed-in visitors so they only write the message itself.
-  useEffect(() => {
-    if (user) {
-      setName((current) => current || user.name || "");
-      setEmail((current) => current || user.email || "");
-    }
-  }, [user]);
+  const name = user?.name ?? "";
+  const email = user?.email ?? "";
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
+    const data = new FormData(event.currentTarget);
+    const senderName = String(data.get("name") ?? "").trim();
+    const senderEmail = String(data.get("email") ?? "").trim();
     setSubmitting(true);
     try {
-      await sendMessage({ name, email, subject: subject || undefined, body });
+      await sendMessage({
+        name: senderName,
+        email: senderEmail,
+        subject: subject || undefined,
+        body,
+      });
       toast.success("Message sent — I'll get back to you soon.");
       setSubject("");
       setBody("");
@@ -105,8 +107,8 @@ export function ContactCard() {
             </label>
             <Input
               id="contact-name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
+              name="name"
+              defaultValue={name}
               placeholder="Ada Lovelace"
               required
               minLength={2}
@@ -120,9 +122,9 @@ export function ContactCard() {
             </label>
             <Input
               id="contact-email"
+              name="email"
               type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              defaultValue={email}
               placeholder="you@company.com"
               required
               maxLength={160}

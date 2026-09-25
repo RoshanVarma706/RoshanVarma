@@ -166,44 +166,6 @@ export const experience: Job[] = [
   },
 ];
 
-export type ProjectVisualKind = "orders" | "sentiment" | "nlp";
-export type Project = {
-  title: string;
-  stack: string[];
-  visual: ProjectVisualKind;
-  highlights: string[];
-};
-
-export const projects: Project[] = [
-  {
-    title: "E-Commerce Customer Behavior Analysis",
-    stack: ["Power BI", "SQL", "Python"],
-    visual: "orders",
-    highlights: [
-      "Cleaned & analyzed 1,952 Superstore US orders with Pandas + SQL — missing values, standardization, data mining.",
-      "Interactive Power BI dashboard: segmentation, purchase frequency, top products, discount impact, revenue trends.",
-    ],
-  },
-  {
-    title: "Crypto Trader Sentiment Analysis",
-    stack: ["Python", "Pandas", "SQL", "Matplotlib"],
-    visual: "sentiment",
-    highlights: [
-      "Analyzed 211,224 Hyperliquid trades against a 2,644-day Fear & Greed Index across large transactional datasets.",
-      "Trader-level metrics: daily PnL, win rate, long/short ratio, behavioral segmentation vs market sentiment.",
-    ],
-  },
-  {
-    title: "AI-Powered Text Summarization Platform",
-    stack: ["Python", "BART", "Flask", "ROUGE"],
-    visual: "nlp",
-    highlights: [
-      "Transformer NLP app (BART + Flask REST API) for automated summarization, evaluated with ROUGE metrics.",
-      "Hands-on with NLP data pipelines, API-based production systems, and model performance evaluation.",
-    ],
-  },
-];
-
 export type Certification = {
   title: string;
   issuer: string;
