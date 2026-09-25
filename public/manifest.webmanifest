@@ -1,11 +1,11 @@
 {
-  "name": "freebuff.com application",
-  "short_name": "freebuff.com",
-  "description": "freebuff.com application",
+  "name": "Roshan's Data Dashboard",
+  "short_name": "R. Varma",
+  "description": "Portfolio of Roshan Varma — Data Analyst specializing in SQL, Python, and Power BI.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#0e1220",
+  "theme_color": "#0e1220",
   "icons": [
     {
       "src": "/logo.svg",

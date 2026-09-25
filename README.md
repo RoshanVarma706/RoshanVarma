@@ -37,7 +37,7 @@ Open http://localhost:5173
 
 ## Environment variables
 
-Create `.env.local` in the project root:
+Create `.env.local` in the project root (already gitignored):
 
 ```
 VITE_CONVEX_URL=https://<your-deployment>.convex.cloud
@@ -46,6 +46,9 @@ VITE_CONVEX_URL=https://<your-deployment>.convex.cloud
 `bunx convex dev` writes this for you. No other client-side variables are
 required. (Convex server-side variables like `CONVEX_SITE_URL` are set in the
 Convex dashboard, not in files.)
+
+The app fails fast with a clear error at startup if `VITE_CONVEX_URL` is
+missing — no blank-page debugging.
 
 ---
 
@@ -65,18 +68,23 @@ dashboard under Settings → URL).
 > `src/convex/auth/emailOtp.ts` to your own email provider (e.g. Resend),
 > or use the "Continue as guest" anonymous sign-in, which needs no email.
 
-### Part 2 — Vercel frontend
-1. Push this repo to GitHub.
-2. In Vercel: **Add New → Project → import the repo.**
+### Part 2 — Push to GitHub
+Freebuff manages version control for this project, so export it first:
+1. In Freebuff, open your project → **Settings / Version control** and connect
+   it to a new GitHub repository (or download the project and push it yourself).
+2. Verify `.env.local` is **not** committed — it's gitignored; secrets stay local.
+
+### Part 3 — Vercel frontend
+1. In Vercel: **Add New → Project → import the repo.**
    Framework preset auto-detects **Vite**. Build command `bun run build`
    (or `npm run build`), output directory `dist`.
-3. Add the environment variable:
+2. Add the environment variable:
    | Name | Value |
    |---|---|
    | `VITE_CONVEX_URL` | your production Convex URL from Part 1 |
-4. Deploy.
+3. Deploy.
 
-### Part 3 — Allow your domain in Convex
+### Part 4 — Allow your domain in Convex
 In the Convex dashboard → your production deployment → **Settings →
 Environment variables**, ensure `CONVEX_SITE_URL` is set to your Vercel URL
 (e.g. `https://your-app.vercel.app`). Sign-in validates tokens against this
