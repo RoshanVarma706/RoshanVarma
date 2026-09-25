@@ -4,7 +4,6 @@ import { useShortlist } from "@/hooks/use-shortlist";
 import { accentClasses } from "@/lib/accent";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { CommentsSection } from "@/components/CommentsSection";
 import ParticleField from "@/components/ParticleField";
 import { SiteHeader } from "@/components/SiteHeader";
 import {

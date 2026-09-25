@@ -165,9 +165,9 @@ export default function Landing() {
 
         {/* ================= BENTO GRID ================= */}
         <section id="overview" className="mt-14" aria-label="Portfolio overview">
-          <div className="bento-xl grid gap-4 lg:grid-cols-2">
+          <div className="bento-xl">
             {/* ---------- Toolkit ---------- */}
-            <motion.div {...fadeUp} className="glass-card min-w-0 p-5">
+            <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:toolkit]">
               <SectionHeading
                 eyebrow="Toolkit"
                 title="What I reach for"
@@ -192,7 +192,7 @@ export default function Landing() {
             </motion.div>
 
             {/* ---------- About ---------- */}
-            <motion.div {...fadeUp} className="glass-card min-w-0 p-5">
+            <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:about]">
               <SectionHeading
                 eyebrow="About"
                 title="How I work"
@@ -219,7 +219,7 @@ export default function Landing() {
             </motion.div>
 
             {/* ---------- Experience ---------- */}
-            <motion.div {...fadeUp} className="glass-card min-w-0 p-5">
+            <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:experience]">
               <SectionHeading
                 eyebrow="Experience"
                 title="Where I've worked"
@@ -249,7 +249,7 @@ export default function Landing() {
             </motion.div>
 
             {/* ---------- Credentials ---------- */}
-            <motion.div {...fadeUp} className="glass-card min-w-0 p-5">
+            <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:credentials]">
               <SectionHeading
                 eyebrow="Credentials"
                 title="Certifications & education"
@@ -307,7 +307,7 @@ export default function Landing() {
             </motion.div>
 
             {/* ---------- Projects ---------- */}
-            <motion.div {...fadeUp} className="glass-card min-w-0 p-5">
+            <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:projects]">
               <SectionHeading
                 eyebrow="Projects"
                 title="Selected work"

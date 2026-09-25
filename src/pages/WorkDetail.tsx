@@ -30,6 +30,12 @@ const KIND_ICON_CLASSES: Record<
   certification: { icon: Award, chip: "border-amber-300/25 bg-amber-400/10 text-amber-300" },
 };
 
+const KIND_PLURAL: Record<string, string> = {
+  project: "projects",
+  experience: "roles",
+  certification: "certifications",
+};
+
 export default function WorkDetail() {
   const { itemId } = useParams<{ itemId: string }>();
   const item = getCatalogItem(itemId);
@@ -161,7 +167,7 @@ export default function WorkDetail() {
               {related.length > 0 && (
                 <section className="glass-card p-5">
                   <h2 className="font-display text-sm font-semibold tracking-tight text-foreground">
-                    More {catalogKindLabels[item.kind].toLowerCase()}s
+                    More {KIND_PLURAL[item.kind]}
                   </h2>
                   <div className="mt-3 space-y-2">
                     {related.map((rel) => (

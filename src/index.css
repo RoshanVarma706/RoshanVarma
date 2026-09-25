@@ -239,13 +239,20 @@
   }
 }
 
-/* Bento grid: 4-column dashboard layout on xl screens */
+/* Bento grid: 4-column dashboard layout on xl screens.
+   Self-contained (columns + gap) so no utility overrides fight it. */
 .bento-xl {
   display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .bento-xl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 1280px) {
   .bento-xl {
-    gap: 1rem;
     grid-template-columns: minmax(0, 17fr) minmax(0, 23fr) minmax(0, 23fr) minmax(0, 37fr);
     grid-template-areas:
       "toolkit about experience projects"
