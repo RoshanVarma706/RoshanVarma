@@ -98,6 +98,28 @@ origin — without it, auth loops back to the sign-in page.
 
 ---
 
+## Troubleshooting deploys
+
+**Blank page (only the dark background, no content) on Vercel**
+
+`VITE_CONVEX_URL` is not set for that deployment. `VITE_*` variables are
+baked in at **build time**, so adding the variable requires a rebuild:
+1. Vercel → your project → **Settings → Environment Variables** → add
+   `VITE_CONVEX_URL` with your production Convex URL (all environments).
+2. **Deployments → ⋯ → Redeploy** on the latest deployment (a plain
+   redeploy re-reads env vars only because it re-runs the build — make sure
+   "Use existing Build Cache" is unchecked).
+
+The app now renders a visible "Setup incomplete" screen instead of a blank
+page when this variable is missing, so the cause is obvious in the browser.
+
+**404 / SPA rewrite issues on deep links**
+
+`vercel.json` rewrites all routes to `index.html`. If deep links like
+`/work/some-id` 404, confirm the file is present in the deployed repo.
+
+---
+
 ## Project structure
 
 ```

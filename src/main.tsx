@@ -17,16 +17,25 @@ const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 const CONVEX_URL = import.meta.env.VITE_CONVEX_URL as string | undefined;
 
-if (!CONVEX_URL) {
-  // Fail loudly and early — a missing backend URL otherwise surfaces as a
-  // blank page that is painful to debug in production.
-  throw new Error(
-    "VITE_CONVEX_URL is not set. Add it to .env.local (dev) or your " +
-      "hosting provider's environment variables (production). See README.md.",
+// A missing backend URL would otherwise surface as a blank page (nothing can
+// mount, so even the error boundary never runs). Render an actionable screen
+// instead of throwing at module level.
+function SetupError() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background p-6 text-foreground">
+      <div className="max-w-lg text-center">
+        <p className="text-sm font-semibold">Setup incomplete</p>
+        <p className="mt-2 break-words text-xs text-muted-foreground">
+          VITE_CONVEX_URL is not set. Add it to .env.local (dev) or your
+          hosting provider&apos;s environment variables (production), then
+          redeploy. See README.md.
+        </p>
+      </div>
+    </div>
   );
 }
 
-const convex = new ConvexReactClient(CONVEX_URL);
+const convex = CONVEX_URL ? new ConvexReactClient(CONVEX_URL) : null;
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
@@ -73,34 +82,38 @@ class RootErrorBoundary extends React.Component<
   }
 }
 
+const rootContent = convex ? (
+  <ConvexAuthProvider client={convex}>
+    <BrowserRouter>
+      <Suspense fallback={<RouteLoading />}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/work/:itemId" element={<WorkDetail />} />
+          <Route
+            path="/auth"
+            element={<AuthPage redirectAfterAuth="/dashboard" />}
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <RequireAuth>
+                <Dashboard />
+              </RequireAuth>
+            }
+          />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
+    <Toaster />
+  </ConvexAuthProvider>
+) : (
+  <SetupError />
+);
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RootErrorBoundary>
-      <ConvexAuthProvider client={convex}>
-        <BrowserRouter>
-          <Suspense fallback={<RouteLoading />}>
-            <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route path="/work" element={<Work />} />
-              <Route path="/work/:itemId" element={<WorkDetail />} />
-              <Route
-                path="/auth"
-                element={<AuthPage redirectAfterAuth="/dashboard" />}
-              />
-              <Route
-                path="/dashboard"
-                element={
-                  <RequireAuth>
-                    <Dashboard />
-                  </RequireAuth>
-                }
-              />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
-        <Toaster />
-      </ConvexAuthProvider>
-    </RootErrorBoundary>
+    <RootErrorBoundary>{rootContent}</RootErrorBoundary>
   </StrictMode>,
 );
