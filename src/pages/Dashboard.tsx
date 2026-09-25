@@ -9,7 +9,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import {
   catalogItems,
   catalogKindLabels,
-  profile,
 } from "@/data/portfolio";
 import { useMutation, useQuery } from "convex/react";
 import {
@@ -22,7 +21,7 @@ import {
   Trash2,
   UserRound,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
@@ -38,11 +37,6 @@ export default function Dashboard() {
   const shortlist = useShortlist();
 
   const [threadOpen, setThreadOpen] = useState(false);
-
-  // Signed-in visitors only ever see their own thread in the compose panel.
-  useEffect(() => {
-    if (user) setThreadOpen(false);
-  }, [user?._id]);
 
   const handleSignOut = async () => {
     try {
