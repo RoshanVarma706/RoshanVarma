@@ -253,6 +253,55 @@ export const education = {
 };
 
 /* ------------------------------------------------------------------ */
+/* Case studies: Business Problem → Data → Analysis → Insight          */
+/* ------------------------------------------------------------------ */
+
+export type CaseStudy = {
+  title: string;
+  problem: string;
+  data: string;
+  analysis: string;
+  insight: string;
+  href?: string;
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    title: "E-Commerce Customer Behavior",
+    problem:
+      "A retailer knew its orders but not its customers — who buys, what sells, and when revenue actually peaks.",
+    data: "1,952 Superstore US orders, cleaned and standardized with Pandas and SQL.",
+    analysis:
+      "Segmentation, purchase-frequency and discount-impact analysis in an interactive Power BI dashboard.",
+    insight:
+      "Cohort and regional views exposed which segments drive repeat revenue — and where discounts destroy margin.",
+    href: "/work/ecommerce-customer-behavior",
+  },
+  {
+    title: "Trader Performance × Market Sentiment",
+    problem:
+      "Does market fear actually change how traders behave, or is sentiment just noise?",
+    data: "211,224 Hyperliquid trades joined against 2,644 days of Fear & Greed Index history.",
+    analysis:
+      "Trader-level PnL, win rate, and long/short ratios, segmented by behavior and compared across sentiment regimes.",
+    insight:
+      "Trading behavior shifts measurably with sentiment — risk appetite clusters by regime, not by trader alone.",
+    href: "/work/crypto-trader-sentiment",
+  },
+  {
+    title: "Catalog Data Quality Turnaround",
+    problem:
+      "Manual listing reviews were slow and error-prone across a 1,000+ SKU catalog.",
+    data: "Product metadata, validation rules, and review histories in Excel.",
+    analysis:
+      "Automated validation workflows built with formulas, macros, and pivot tables.",
+    insight:
+      "60% less review time at 99%+ accuracy, 25% better search visibility, and 15% fewer returns.",
+    href: "/work/catalogue-executive",
+  },
+];
+
+/* ------------------------------------------------------------------ */
 /* Catalog: every portfolio entry as a searchable, linkable item      */
 /* ------------------------------------------------------------------ */
 

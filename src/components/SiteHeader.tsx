@@ -107,19 +107,6 @@ export function SiteHeader() {
               </Link>
             </Button>
           )}
-          {!isLoading && !isAuthenticated && (
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="hidden gap-1.5 rounded-full border-white/15 bg-white/5 sm:inline-flex"
-            >
-              <Link to="/auth?returnTo=%2Fdashboard">
-                <LayoutDashboard className="size-3.5" />
-                Sign in
-              </Link>
-            </Button>
-          )}
         </div>
       </div>
     </header>
