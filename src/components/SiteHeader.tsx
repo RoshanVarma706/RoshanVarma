@@ -5,16 +5,23 @@ import { LayoutDashboard, MessagesSquare } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
-const navItems = [
+const baseNavItems = [
   { to: "/", label: "Overview" },
   { to: "/work", label: "Work" },
-  { to: "/dashboard", label: "Dashboard" },
 ] as const;
 
 export function SiteHeader() {
   const { isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Dashboard is only offered to signed-in visitors, so the nav never
+  // dead-ends on a sign-in prompt.
+  const navItems = isLoading
+    ? [...baseNavItems]
+    : isAuthenticated
+      ? [...baseNavItems, { to: "/dashboard", label: "Dashboard" } as const]
+      : [...baseNavItems];
 
   // Smooth-scroll to the contact card when arriving via /#contact.
   useEffect(() => {
@@ -97,6 +104,19 @@ export function SiteHeader() {
               <Link to="/dashboard">
                 <LayoutDashboard className="size-3.5" />
                 My dashboard
+              </Link>
+            </Button>
+          )}
+          {!isLoading && !isAuthenticated && (
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="hidden gap-1.5 rounded-full border-white/15 bg-white/5 sm:inline-flex"
+            >
+              <Link to="/auth?returnTo=%2Fdashboard">
+                <LayoutDashboard className="size-3.5" />
+                Sign in
               </Link>
             </Button>
           )}

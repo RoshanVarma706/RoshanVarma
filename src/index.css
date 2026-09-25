@@ -256,8 +256,9 @@
     grid-template-columns: minmax(0, 17fr) minmax(0, 23fr) minmax(0, 23fr) minmax(0, 37fr);
     grid-template-areas:
       "toolkit about experience projects"
-      "toolkit credentials credentials projects";
-    grid-template-rows: auto auto;
+      "toolkit credentials credentials projects"
+      "toolkit education education projects";
+    grid-template-rows: auto auto auto;
   }
 }
 }

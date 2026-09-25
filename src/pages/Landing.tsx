@@ -102,12 +102,10 @@ export default function Landing() {
               Available for data analyst roles & freelance engagements
             </span>
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-6xl">
-              <span className="text-gradient">Roshan&rsquo;s Data Dashboard</span>
+              <span className="text-gradient">{profile.name}</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              The portfolio of{" "}
-              <span className="font-medium text-foreground">{profile.name}</span>{" "}
-              — a data analyst who turns raw, messy datasets into KPI dashboards
+              A data analyst who turns raw, messy datasets into KPI dashboards
               and decisions stakeholders can act on. SQL and Python do the
               digging; Power BI tells the story.
             </p>
@@ -167,23 +165,23 @@ export default function Landing() {
         <section id="overview" className="mt-14" aria-label="Portfolio overview">
           <div className="bento-xl">
             {/* ---------- Toolkit ---------- */}
-            <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:toolkit]">
+            <motion.div {...fadeUp} className="glass-card flex min-w-0 flex-col p-5 xl:[grid-area:toolkit]">
               <SectionHeading
                 eyebrow="Toolkit"
                 title="What I reach for"
                 icon={<Sparkles className="size-4 text-primary" />}
               />
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-2">
+              <div className="mt-4 flex flex-1 flex-wrap content-center gap-2.5">
                 {toolkitTiles.map((tool) => (
                   <div
                     key={tool.label}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition-transform hover:scale-[1.03]",
+                      "flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-transform hover:scale-[1.03]",
                       tool.tint,
                     )}
                   >
                     <tool.icon className="size-4 shrink-0" />
-                    <span className="truncate text-[13px] font-medium">
+                    <span className="whitespace-nowrap text-[13px] font-medium">
                       {tool.label}
                     </span>
                   </div>
@@ -232,11 +230,11 @@ export default function Landing() {
                     to={catalogHref(job.role)}
                     className="block rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors hover:border-primary/30 hover:bg-white/[0.05]"
                   >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="truncate text-[13px] font-semibold text-foreground">
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+                      <p className="text-[13px] font-semibold text-foreground">
                         {job.role}
                       </p>
-                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
+                      <span className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
                         {job.period}
                       </span>
                     </div>
@@ -246,13 +244,11 @@ export default function Landing() {
                   </Link>
                 ))}
               </div>
-            </motion.div>
-
-            {/* ---------- Credentials ---------- */}
+            </motion.div>            {/* ---------- Credentials ---------- */}
             <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:credentials]">
               <SectionHeading
                 eyebrow="Credentials"
-                title="Certifications & education"
+                title="Certifications"
                 icon={<BadgeCheck className="size-4 text-primary" />}
               />
               <div className="mt-4 space-y-2.5">
@@ -271,7 +267,7 @@ export default function Landing() {
                       <cert.icon className="size-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="line-clamp-1 text-[13px] font-medium text-foreground">
+                      <p className="text-[13px] font-medium leading-snug text-foreground">
                         {cert.title}
                       </p>
                       <p className="text-[11px] text-muted-foreground">
@@ -280,27 +276,41 @@ export default function Landing() {
                     </div>
                   </Link>
                 ))}
-                {/* Education */}
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-emerald-300/25 bg-emerald-400/10 text-emerald-300">
-                    <GraduationCap className="size-4" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[13px] font-medium text-foreground">
-                      {education.degree}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {education.school} · {education.period}
-                    </p>
-                  </div>
-                  <div className="w-20 shrink-0 text-right">
-                    <div className="font-mono text-sm font-semibold text-emerald-300">
-                      {education.cgpa}
-                      <span className="text-[10px] text-muted-foreground">
-                        /{education.cgpaMax}
+              </div>
+            </motion.div>
+
+            {/* ---------- Education ---------- */}
+            <motion.div {...fadeUp} className="glass-card min-w-0 p-5 xl:[grid-area:education]">
+              <SectionHeading
+                eyebrow="Education"
+                title="Academic background"
+                icon={<GraduationCap className="size-4 text-primary" />}
+              />
+              <div className="mt-4 flex items-start gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-300/25 bg-emerald-400/10 text-emerald-300">
+                  <GraduationCap className="size-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[14px] font-semibold text-foreground">
+                    {education.degree}
+                  </p>
+                  <p className="mt-0.5 text-[12px] text-muted-foreground">
+                    {education.school}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
+                    {education.period}
+                  </p>
+                  <div className="mt-3">
+                    <div className="flex items-baseline justify-between text-[11px]">
+                      <span className="text-muted-foreground">CGPA</span>
+                      <span className="font-mono font-semibold text-emerald-300">
+                        {education.cgpa}
+                        <span className="text-[10px] text-muted-foreground">
+                          /{education.cgpaMax}
+                        </span>
                       </span>
                     </div>
-                    <Progress value={education.cgpaPercent} className="mt-1 h-1" />
+                    <Progress value={education.cgpaPercent} className="mt-1 h-1.5" />
                   </div>
                 </div>
               </div>
