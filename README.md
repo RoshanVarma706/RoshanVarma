@@ -74,6 +74,24 @@ dashboard under Settings → URL).
 > `src/convex/auth/emailOtp.ts` to your own email provider (e.g. Resend),
 > or use the "Continue as guest" anonymous sign-in, which needs no email.
 
+### Contact-form email notifications
+
+Contact-form submissions are stored in Convex **and** emailed to
+`roshanvarma706@gmail.com` via [Resend](https://resend.com). Enable the email
+part with one environment variable on your **Convex deployment** (both dev and
+prod):
+
+```bash
+bunx convex env set RESEND_API_KEY re_...   # from resend.com/api-keys
+```
+
+Without the key, messages are still saved and visible in your signed-in
+dashboard — they just don't email. Until you verify your own domain, mail
+arrives from Resend's `onboarding@resend.dev` test sender, which can only
+deliver **to your own account's email** — sign up at resend.com with
+`roshanvarma706@gmail.com` so notifications reach you. Add `reply_to`, so you
+can answer recruiters directly from your inbox.
+
 ### Part 2 — Push to GitHub
 Freebuff manages version control for this project, so export it first:
 1. In Freebuff, open your project → **Settings / Version control** and connect

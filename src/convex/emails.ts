@@ -1,0 +1,102 @@
+"use node";
+
+import { internalAction } from "./_generated/server";
+import { v } from "convex/values";
+
+/** All contact-form messages are emailed here. */
+const NOTIFY_EMAIL = "roshanvarma706@gmail.com";
+// Resend's free-tier test sender works without domain verification.
+// Swap to your own verified domain later, e.g. "Portfolio <hi@roshanvarma.dev>".
+const FROM = "Portfolio Contact <onboarding@resend.dev>";
+
+/**
+ * Emails Roshan a notification whenever someone submits the contact form.
+ * Runs as an internal action (Node runtime) because it calls an external API.
+ * Scheduled fire-and-forget by `portfolio.sendMessage`, so a mail failure
+ * never blocks or fails the visitor's submission.
+ */
+export const sendContactNotification = internalAction({
+  args: {
+    name: v.string(),
+    email: v.string(),
+    subject: v.optional(v.string()),
+    body: v.string(),
+  },
+  handler: async (_ctx, args) => {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.warn(
+        "[emails] RESEND_API_KEY is not set — message saved but no email " +
+          "was sent. Set it with: bunx convex env set RESEND_API_KEY re_...",
+      );
+      return { sent: false as const };
+    }
+
+    const subject = args.subject
+      ? `Portfolio message: ${args.subject}`
+      : `New portfolio message from ${args.name}`;
+
+    const text = [
+      `New message from your portfolio contact form`,
+      ``,
+      `Name:    ${args.name}`,
+      `Email:   ${args.email}`,
+      `Subject: ${args.subject || "(none)"}`,
+      ``,
+      `Message:`,
+      args.body,
+    ].join("\n");
+
+    const html = `
+      <div style="font-family:ui-sans-serif,system-ui,sans-serif;max-width:560px">
+        <h2 style="margin:0 0 4px;font-size:16px">New portfolio message</h2>
+        <p style="margin:0 0 16px;color:#666;font-size:13px">
+          Sent from the contact form on roshan's data dashboard
+        </p>
+        <table style="font-size:13px;color:#111">
+          <tr><td style="padding:2px 12px 2px 0;color:#666">Name</td><td><strong>${escapeHtml(args.name)}</strong></td></tr>
+          <tr><td style="padding:2px 12px 2px 0;color:#666">Email</td><td><a href="mailto:${escapeHtml(args.email)}">${escapeHtml(args.email)}</a></td></tr>
+          <tr><td style="padding:2px 12px 2px 0;color:#666">Subject</td><td>${escapeHtml(args.subject || "(none)")}</td></tr>
+        </table>
+        <hr style="border:none;border-top:1px solid #eee;margin:16px 0" />
+        <p style="white-space:pre-wrap;font-size:14px;line-height:1.6">${escapeHtml(args.body)}</p>
+      </div>
+    `;
+
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: FROM,
+        to: [NOTIFY_EMAIL],
+        // Reply goes straight to the recruiter's inbox.
+        reply_to: args.email,
+        subject,
+        text,
+        html,
+      }),
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      throw new Error(
+        `[emails] Resend send failed (${response.status}): ${detail}`,
+      );
+    }
+
+    return { sent: true as const };
+  },
+});
+
+/** Escapes user-provided text before it is interpolated into the HTML email. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}

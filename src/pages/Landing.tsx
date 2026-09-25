@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { CommentsSection } from "@/components/CommentsSection";
 import { ContactCard } from "@/components/ContactCard";
 import ParticleField from "@/components/ParticleField";
 import { ProjectChart } from "@/components/ProjectChart";
@@ -447,11 +446,6 @@ export default function Landing() {
         <motion.div {...fadeUp} id="contact" className="mt-14 scroll-mt-24">
           <ContactCard />
         </motion.div>
-
-        {/* ================= PUBLIC THREAD ================= */}
-        <motion.section {...fadeUp} className="mt-4">
-          <CommentsSection itemId="general" title="general discussion" />
-        </motion.section>
 
         {/* ================= FOOTER ================= */}
         <footer className="mt-14 border-t border-white/5 pt-6">

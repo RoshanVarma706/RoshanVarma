@@ -1,6 +1,7 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
 
 const MAX_BODY_LENGTH = 2000;
 const MAX_NAME_LENGTH = 80;
@@ -51,7 +52,7 @@ export const sendMessage = mutation({
 
     const userId = await getAuthUserId(ctx);
 
-    return await ctx.db.insert("messages", {
+    const messageId = await ctx.db.insert("messages", {
       name,
       email,
       subject: args.subject?.trim().slice(0, 120) || undefined,
@@ -59,6 +60,18 @@ export const sendMessage = mutation({
       userId: userId ?? undefined,
       status: "new",
     });
+
+    // Fire-and-forget email notification to roshanvarma706@gmail.com.
+    // Scheduled so an email-provider hiccup never fails the visitor's
+    // submission; the message is already durably stored above.
+    await ctx.scheduler.runAfter(0, internal.emails.sendContactNotification, {
+      name,
+      email,
+      subject: args.subject?.trim().slice(0, 120) || undefined,
+      body,
+    });
+
+    return messageId;
   },
 });
 
