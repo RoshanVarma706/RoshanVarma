@@ -16,6 +16,14 @@ export const listMessages = query({
   },
 });
 
+/** Trivial health check — lets the contact form verify Convex is reachable. */
+export const ping = query({
+  args: {},
+  handler: async () => {
+    return "pong" as const;
+  },
+});
+
 /** Messages sent by the currently signed-in user, newest first. */
 export const listMyMessages = query({
   args: {},

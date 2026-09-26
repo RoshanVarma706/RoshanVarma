@@ -3,8 +3,17 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useAction, useMutation } from "convex/react";
-import { CalendarClock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { useAction, useMutation, useQuery } from "convex/react";
+import {
+  CalendarClock,
+  CloudOff,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  Wifi,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { profile } from "@/data/portfolio";
@@ -16,6 +25,11 @@ const inputClasses =
 export function ContactCard() {
   const sendMessage = useMutation(api.portfolio.sendMessage);
   const sendEmail = useAction(api.emails.sendContactNotification);
+  // Health check: `undefined` while connecting, "pong" when reachable.
+  // The mutation and action hooks re-resolve api.* after codegen, so the
+  // generated api object already includes ping.
+  const ping = useQuery(api.portfolio.ping, {});
+  const convexDown = ping === undefined ? "connecting" : ping !== "pong" ? "down" : "ok";
   const { user } = useAuth();
 
   const [subject, setSubject] = useState("");
@@ -39,9 +53,22 @@ export function ContactCard() {
       subject: subject || undefined,
       body,
     };
+    // Never let a dead connection spin the button forever: if the store
+    // mutation hasn't resolved in 12s, surface a clear failure instead.
+    const timeout = new Promise<never>((_, reject) =>
+      setTimeout(
+        () =>
+          reject(
+            new Error(
+              "Can't reach the server. Check your connection and try again — your message was not sent.",
+            ),
+          ),
+        12_000,
+      ),
+    );
     try {
-      // 1. Store the message — resolves in milliseconds.
-      await sendMessage(payload);
+      // 1. Store the message — resolves in milliseconds when healthy.
+      await Promise.race([sendMessage(payload), timeout]);
       // 2. Fire the email notification without waiting for it. The success
       //    toast shows immediately, so the UX never blocks on the mail
       //    provider; mail failures are logged server-side and the message is
@@ -108,6 +135,22 @@ export function ContactCard() {
           <CalendarClock className="size-4 shrink-0" />
           Typical reply time: within one business day.
         </p>
+
+        {convexDown !== "ok" && (
+          <p
+            role="status"
+            className="flex items-center gap-2 rounded-xl border border-amber-300/25 bg-amber-400/[0.08] px-3.5 py-2.5 text-[13px] text-amber-200/90"
+          >
+            {convexDown === "connecting" ? (
+              <Loader2 className="size-4 shrink-0 animate-spin" />
+            ) : (
+              <CloudOff className="size-4 shrink-0" />
+            )}
+            {convexDown === "connecting"
+              ? "Connecting to the server…"
+              : "Can't reach the server — the form may not send right now. Try reloading."}
+          </p>
+        )}
       </div>
 
       {/* Message form */}
