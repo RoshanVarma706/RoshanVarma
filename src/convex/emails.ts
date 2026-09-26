@@ -10,9 +10,10 @@ const NOTIFY_EMAIL = "roshanvarma706@gmail.com";
 // Swap to your own verified domain later, e.g. "Portfolio <hi@roshanvarma.dev>".
 const FROM = "Portfolio Contact <onboarding@resend.dev>";
 
-// Simple abuse guard: this action is publicly callable, so bound the
-// notification volume per sender identity per day.
-const MAX_PER_EMAIL_PER_DAY = 5;
+// Abuse guard: this action is publicly callable, so bound the notification
+// volume per sender identity per day. 20/day leaves plenty of room for
+// legitimate repeat visitors and manual testing while still capping abuse.
+const MAX_PER_EMAIL_PER_DAY = 20;
 
 /**
  * Sends the contact-form notification email to Roshan immediately (no
