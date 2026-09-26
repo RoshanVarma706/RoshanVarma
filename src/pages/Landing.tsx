@@ -14,7 +14,6 @@ import {
   education,
   experience,
   profile,
-  skillGroups,
   stats,
   toolkitTiles,
 } from "@/data/portfolio";
@@ -37,54 +36,15 @@ const fadeUp = {
   viewport: { once: true, margin: "-60px" },
 };
 
-/** Builds a resume file in the browser and triggers a download. */
+/** Downloads the real resume PDF served from /public. */
 function downloadResume() {
-  const lines = [
-    profile.name.toUpperCase(),
-    `${profile.role} — ${profile.location}`,
-    `${profile.email} | ${profile.phone}`,
-    profile.linkedin,
-    "",
-    "SUMMARY",
-    profile.summary,
-    "",
-    "TECHNICAL SKILLS",
-    ...skillGroups.map(
-      (group) => `${group.name}: ${group.items.join(", ")}`,
-    ),
-    "",
-    "EXPERIENCE",
-    ...experience.flatMap((job) => [
-      `${job.role} — ${job.org} (${job.place})`,
-      job.period,
-      ...job.points.map((point) => `  • ${point}`),
-      "",
-    ]),
-    "EDUCATION",
-    `${education.degree}, ${education.school}`,
-    `${education.period} | CGPA ${education.cgpa}/${education.cgpaMax}`,
-    "",
-    "CERTIFICATIONS",
-    ...certifications.map((cert) => `  • ${cert.title} — ${cert.issuer} (${cert.date})`),
-    "",
-    "PROJECTS",
-    ...catalogItems
-      .filter((item) => item.kind === "project")
-      .flatMap((project) => [
-        `${project.title} (${project.tags.join(", ")})`,
-        `  ${project.summary}`,
-        "",
-      ]),
-  ];
-  const blob = new Blob([lines.join("\n")], {
-    type: "text/plain;charset=utf-8",
-  });
-  const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = "Roshan_Varma_Resume.txt";
+  anchor.href = profile.resumeUrl;
+  anchor.download = "Roshan_Varma_DataAnalyst.pdf";
+  anchor.rel = "noopener";
+  document.body.appendChild(anchor);
   anchor.click();
-  URL.revokeObjectURL(url);
+  anchor.remove();
 }
 
 export default function Landing() {
