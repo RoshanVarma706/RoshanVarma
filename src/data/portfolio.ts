@@ -529,6 +529,37 @@ export const catalogItems: CatalogItem[] = [
     accent: "amber",
   },
   {
+    id: "infrarisk-ai",
+    kind: "project",
+    title: "InfraRisk AI — Project Delay Prediction System",
+    subtitle: "Streamlit dashboard predicting infrastructure project delays",
+    period: "2025",
+    published: "2025-10-01",
+    tags: ["Python", "Streamlit", "XGBoost", "LightGBM", "SHAP", "Scikit-learn"],
+    summary:
+      "End-to-end predictive analytics platform that shifts infrastructure project management from reactive tracking to proactive risk mitigation.",
+    overview:
+      "Delays in infrastructure and land acquisition projects cost time and capital. To tackle this, I built an end-to-end predictive analytics solution that flags at-risk projects before delays compound. The Streamlit dashboard scores every project on a 0–100 risk scale, breaks the portfolio into risk tiers, and drills into the features driving each prediction through SHAP and LIME explainability.",
+    highlights: [
+      "Built a Streamlit dashboard scoring 750+ infrastructure projects on a 0–100 risk scale with XGBoost (AUC-ROC 0.7408) and LightGBM.",
+      "Implemented SHAP and LIME explainability so stakeholders can see exactly which factors — land acquisition, clearances, funding gaps — drive each project's risk score.",
+      "Handled class imbalance with SMOTE and class weights, surfacing 73 at-risk projects (10% of portfolio) and a tiered alert system for proactive intervention.",
+    ],
+    metrics: [
+      { value: "750", label: "projects scored" },
+      { value: "73", label: "at-risk projects flagged" },
+      { value: "0.7408", label: "XGBoost AUC-ROC" },
+      { value: "44.7", label: "avg portfolio risk score" },
+    ],
+    accent: "cyan",
+    github: "https://github.com/RoshanVarma706/Predictive-Analytics-System-for-Infrastructure-Project-Delay-Detection",
+    chart: {
+      kind: "bars",
+      xLabels: ["Low", "Medium", "High"],
+      values: [{ y: 672 }, { y: 73 }, { y: 5 }],
+    },
+  },
+  {
     id: "sea-level-predictor",
     kind: "project",
     title: "Sea Level Predictor",
