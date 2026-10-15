@@ -48,10 +48,12 @@ export default function Work() {
         .toLowerCase();
       return haystack.includes(q);
     });
-    // Latest first, using the explicit published date (fallback: period year).
-    return [...filtered].sort(
-      (a, b) => dateValueOf(b) - dateValueOf(a),
-    );
+    // Pinned entries lead every view, then latest first using the explicit
+    // published date (fallback: the year parsed from period).
+    return [...filtered].sort((a, b) => {
+      if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+      return dateValueOf(b) - dateValueOf(a);
+    });
   }, [query, kind]);
 
   const counts = useMemo(() => {
