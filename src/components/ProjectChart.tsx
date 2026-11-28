@@ -364,6 +364,166 @@ function SentimentBars({
   );
 }
 
+/** Snake-layout pipeline diagram — automation stages (PostX). */
+function PipelineFlow({
+  title,
+  spec,
+}: {
+  title: string;
+  spec: Extract<ChartSpec, { kind: "pipeline" }>;
+}) {
+  const stages = spec.stages.slice(0, 6);
+  const NODE_W = 78;
+  const NODE_H = 36;
+  const GAP = 23;
+  const ROW_TOP = 4;
+  const ROW_BOTTOM = 64;
+  const cols = [0, NODE_W + GAP, 2 * (NODE_W + GAP)];
+
+  // Snake order: left-to-right on the top row, right-to-left on the bottom.
+  const slots = [
+    { x: cols[0], y: ROW_TOP },
+    { x: cols[1], y: ROW_TOP },
+    { x: cols[2], y: ROW_TOP },
+    { x: cols[2], y: ROW_BOTTOM },
+    { x: cols[1], y: ROW_BOTTOM },
+    { x: cols[0], y: ROW_BOTTOM },
+  ];
+
+  return (
+    <Frame title={title}>
+      {/* Connectors */}
+      <line
+        x1={NODE_W}
+        y1={ROW_TOP + NODE_H / 2}
+        x2={cols[1]}
+        y2={ROW_TOP + NODE_H / 2}
+        stroke={GRID}
+        strokeWidth={1.5}
+      />
+      <line
+        x1={cols[1] + NODE_W}
+        y1={ROW_TOP + NODE_H / 2}
+        x2={cols[2]}
+        y2={ROW_TOP + NODE_H / 2}
+        stroke={GRID}
+        strokeWidth={1.5}
+      />
+      <line
+        x1={cols[2] + NODE_W / 2}
+        y1={ROW_TOP + NODE_H}
+        x2={cols[2] + NODE_W / 2}
+        y2={ROW_BOTTOM}
+        stroke={GRID}
+        strokeWidth={1.5}
+      />
+      <line
+        x1={cols[2]}
+        y1={ROW_BOTTOM + NODE_H / 2}
+        x2={cols[1] + NODE_W}
+        y2={ROW_BOTTOM + NODE_H / 2}
+        stroke={GRID}
+        strokeWidth={1.5}
+      />
+      <line
+        x1={cols[1]}
+        y1={ROW_BOTTOM + NODE_H / 2}
+        x2={cols[0] + NODE_W}
+        y2={ROW_BOTTOM + NODE_H / 2}
+        stroke={GRID}
+        strokeWidth={1.5}
+      />
+
+      {/* Arrow heads */}
+      <polygon
+        points={`${cols[1]},${ROW_TOP + NODE_H / 2} ${cols[1] - 5},${ROW_TOP + NODE_H / 2 - 3.5} ${cols[1] - 5},${ROW_TOP + NODE_H / 2 + 3.5}`}
+        fill={GRID}
+      />
+      <polygon
+        points={`${cols[2]},${ROW_TOP + NODE_H / 2} ${cols[2] - 5},${ROW_TOP + NODE_H / 2 - 3.5} ${cols[2] - 5},${ROW_TOP + NODE_H / 2 + 3.5}`}
+        fill={GRID}
+      />
+      <polygon
+        points={`${cols[2] + NODE_W / 2},${ROW_BOTTOM} ${cols[2] + NODE_W / 2 - 3.5},${ROW_BOTTOM - 5} ${cols[2] + NODE_W / 2 + 3.5},${ROW_BOTTOM - 5}`}
+        fill={GRID}
+      />
+      <polygon
+        points={`${cols[1] + NODE_W},${ROW_BOTTOM + NODE_H / 2} ${cols[1] + NODE_W + 5},${ROW_BOTTOM + NODE_H / 2 - 3.5} ${cols[1] + NODE_W + 5},${ROW_BOTTOM + NODE_H / 2 + 3.5}`}
+        fill={GRID}
+      />
+      <polygon
+        points={`${cols[0] + NODE_W},${ROW_BOTTOM + NODE_H / 2} ${cols[0] + NODE_W + 5},${ROW_BOTTOM + NODE_H / 2 - 3.5} ${cols[0] + NODE_W + 5},${ROW_BOTTOM + NODE_H / 2 + 3.5}`}
+        fill={GRID}
+      />
+
+      {stages.map((stage, i) => {
+        const slot = slots[i];
+        return (
+          <g key={stage.label}>
+            <rect
+              x={slot.x}
+              y={slot.y}
+              width={NODE_W}
+              height={NODE_H}
+              rx={7}
+              fill="#101b31"
+              stroke={CYAN}
+              strokeOpacity={0.3}
+            />
+            <circle
+              cx={slot.x + 13}
+              cy={slot.y + 18}
+              r={7.5}
+              fill={CYAN}
+              opacity={0.14}
+            />
+            <text
+              x={slot.x + 13}
+              y={slot.y + 20.5}
+              fill={CYAN}
+              fontSize={8}
+              fontWeight={700}
+              textAnchor="middle"
+            >
+              {i + 1}
+            </text>
+            <text
+              x={slot.x + 24}
+              y={slot.y + 15.5}
+              fill={TITLE}
+              fontSize={9}
+              fontWeight={600}
+            >
+              {stage.label}
+            </text>
+            {stage.hint && (
+              <text
+                x={slot.x + 24}
+                y={slot.y + 26.5}
+                fill={AXIS_TEXT}
+                fontSize={6.8}
+              >
+                {stage.hint}
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      <text
+        x={IW / 2}
+        y={116}
+        fill={AXIS_TEXT}
+        fontSize={6.8}
+        textAnchor="middle"
+        opacity={0.85}
+      >
+        yt-dlp · Deepgram · Gemini · FFmpeg · YouTube API
+      </text>
+    </Frame>
+  );
+}
+
 const CHART_RENDERERS: Record<
   ChartSpec["kind"],
   React.ComponentType<{ title: string; spec: never }>
@@ -374,6 +534,7 @@ const CHART_RENDERERS: Record<
   bars: LabeledBars,
   grouped: GroupedBars,
   sentiment: SentimentBars,
+  pipeline: PipelineFlow,
 };
 
 export function ProjectChart({

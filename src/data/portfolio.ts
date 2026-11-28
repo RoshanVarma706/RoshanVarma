@@ -51,6 +51,10 @@ export type ProjectChart =
       kind: "sentiment";
       xLabels: string[];
       values: { y: number }[];
+    }
+  | {
+      kind: "pipeline";
+      stages: { label: string; hint?: string }[];
     };
 
 export interface CatalogItem {
@@ -300,7 +304,7 @@ export const catalogItems: CatalogItem[] = [
   {
     id: "yt-clip-automator",
     kind: "project",
-    title: "YT Clip Automator — AI Shorts Pipeline",
+    title: "PostX — AI Shorts Automation",
     subtitle: "Long-form YouTube video → review-ready vertical Shorts",
     period: "2026",
     published: "2026-11-28",
@@ -319,7 +323,7 @@ export const catalogItems: CatalogItem[] = [
     summary:
       "A single-operator studio that ingests a YouTube video or MP4, transcribes it with Deepgram, scores the strongest moments with Gemini, and renders captioned 9:16 cuts — with a human review gate before anything is published.",
     overview:
-      "Most Shorts workflows are a stack of disconnected tools: download the source, transcribe it, hunt for hooks, cut, reframe, caption, then upload. YT Clip Automator collapses that into one pipeline. Paste a YouTube or MP4 link, choose how many cuts you want and how long each should run, and the studio handles the rest — pulling the source with yt-dlp, transcribing with Deepgram nova-3, ranking candidate moments with Gemini, reframing to 9:16 with a face-tracked crop, and burning in dynamic captions. Every cut arrives with an AI-written description and hook quote, a downloadable MP4, and a publish action that stays behind an explicit review step. Recent jobs, render progress, and per-cut status live in the same workspace, so a failed render is retryable instead of a lost afternoon.",
+      "Most Shorts workflows are a stack of disconnected tools: download the source, transcribe it, hunt for hooks, cut, reframe, caption, then upload. PostX collapses that into one pipeline. Paste a YouTube or MP4 link, choose how many cuts you want and how long each should run, and the studio handles the rest — pulling the source with yt-dlp, transcribing with Deepgram nova-3, ranking candidate moments with Gemini, reframing to 9:16 with a face-tracked crop, and burning in dynamic captions. Every cut arrives with an AI-written description and hook quote, a downloadable MP4, and a publish action that stays behind an explicit review step. Recent jobs, render progress, and per-cut status live in the same workspace, so a failed render is retryable instead of a lost afternoon.",
     highlights: [
       "Built an end-to-end pipeline that takes a YouTube URL or local MP4 through download, transcription, moment scoring, face-tracked 9:16 reframing, caption burn-in, and MP4 export — orchestrated by a local FFmpeg/yt-dlp studio service and surfaced in a React workspace.",
       "Integrated Deepgram nova-3 for word-level transcription and Gemini for ranking the strongest moments and writing each cut's title and hook, with output presets for 1, 3, 5, or 8 cuts at 15–60 seconds and automatic extension to a clean sentence ending.",
@@ -334,9 +338,15 @@ export const catalogItems: CatalogItem[] = [
     github: "https://github.com/RoshanVarma706/yt-automator",
     live: "https://postx-ai.vercel.app/",
     chart: {
-      kind: "bars",
-      xLabels: ["1 cut", "3 cuts", "5 cuts", "8 cuts"],
-      values: [{ y: 1 }, { y: 3 }, { y: 5 }, { y: 8 }],
+      kind: "pipeline",
+      stages: [
+        { label: "Ingest", hint: "YouTube / MP4" },
+        { label: "Transcribe", hint: "Deepgram" },
+        { label: "Score", hint: "Gemini ranks" },
+        { label: "Reframe", hint: "9:16 crop" },
+        { label: "Caption", hint: "burned-in" },
+        { label: "Publish", hint: "review gate" },
+      ],
     },
   },
   {
