@@ -82,9 +82,9 @@ export default function Work() {
             The complete work index
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Every project, role, and certification in one searchable place —
-            nine entries, each with its own detail page, metrics, and open
-            discussion thread.
+            Every project, role, and certification in one searchable place —{" "}
+            {counts.all} entries, each with its own detail page, metrics, and
+            open discussion thread.
           </p>
         </motion.div>
 
@@ -131,8 +131,8 @@ export default function Work() {
             </p>
             <p className="mt-1 max-w-sm text-sm text-muted-foreground">
               Try a broader keyword like &ldquo;Python&rdquo;, &ldquo;Power
-              BI&rdquo;, or &ldquo;2025&rdquo; — or clear the filters to see all
-              nine entries again.
+              BI&rdquo;, or &ldquo;2025&rdquo; — or clear the filters to see all{" "}
+              {counts.all} entries again.
             </p>
             <Button
               variant="outline"
@@ -171,13 +171,20 @@ function CatalogCard({ item }: { item: CatalogItem }) {
       className="glass-card glass-hover group flex min-w-0 flex-col p-5"
     >
       <div className="flex items-center justify-between gap-2">
-        <span
-          className={cn(
-            "rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider",
-            KIND_CHIP_CLASSES[item.kind],
+        <span className="flex items-center gap-1.5">
+          <span
+            className={cn(
+              "rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider",
+              KIND_CHIP_CLASSES[item.kind],
+            )}
+          >
+            {catalogKindLabels[item.kind]}
+          </span>
+          {item.live && (
+            <span className="rounded-full border border-emerald-300/25 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+              Live
+            </span>
           )}
-        >
-          {catalogKindLabels[item.kind]}
         </span>
         <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
       </div>

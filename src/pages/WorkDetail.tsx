@@ -185,11 +185,29 @@ export default function WorkDetail() {
                     </span>
                   ))}
                 </div>
+                {item.live && (
+                  <Button
+                    asChild
+                    className="mt-4 w-full gap-2 rounded-xl border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
+                  >
+                    <a
+                      href={item.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLinkIcon className="size-4" />
+                      Open live app
+                    </a>
+                  </Button>
+                )}
                 {item.github && (
                   <Button
                     asChild
                     variant="outline"
-                    className="mt-4 w-full gap-2 rounded-xl border-white/12 bg-white/[0.04]"
+                    className={cn(
+                      "w-full gap-2 rounded-xl border-white/12 bg-white/[0.04]",
+                      item.live ? "mt-2" : "mt-4",
+                    )}
                   >
                     <a
                       href={item.github}
